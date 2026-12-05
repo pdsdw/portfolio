@@ -51,6 +51,9 @@ h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-0.02em}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
 .brand{font-weight:700;font-size:18px;text-decoration:none;display:flex;gap:10px;align-items:baseline;color:var(--tx)}
 .brand small{font-family:var(--font-mono);font-weight:400;font-size:13px;color:var(--dim);letter-spacing:.04em}
+/* 로고 이미지(Yellowtail 필기체 이름 + 노랑 PORTFOLIO, 2026-12-05) */
+.brand:has(.brand-logo){align-items:center}
+.brand-logo{display:block;height:32px;width:auto}
 .menu{display:flex;gap:29px;list-style:none;margin:0;padding:0;font-size:17px}
 .menu a{text-decoration:none;color:var(--soft)}
 .menu a:hover{color:var(--tx)}
