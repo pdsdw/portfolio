@@ -261,21 +261,21 @@
 
 /* ===== 모션그래픽 구간 꾸밈 ① 편집 타임라인 ② 방송 세이프 프레임 + 타임코드 (장식, 글자 변경 없음) ===== */
 .more .mg-why{margin-top:14px}
-.mg-tl{position:relative;height:46px;margin:44px 0 0;border-bottom:1px solid var(--line2);
-  background:
-   repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 1px,transparent 1px 100px) left bottom/100% 14px no-repeat,
-   repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 1px,transparent 1px 20px) left bottom/100% 7px no-repeat}
-.mg-tl::before{content:"";position:absolute;left:0;right:0;top:12px;height:6px;background:rgba(255,255,255,.06);border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)}
-.mg-kf{position:absolute;top:8px;width:13px;height:13px;margin-left:-7px;border:1.5px solid rgba(255,255,255,.7);background:var(--bg);transform:rotate(45deg);box-sizing:border-box}
+.mg-tl{position:relative;height:46px;margin:44px 0 0}
+/* 가는 한 줄 + 위쪽 성긴 눈금(애프터이펙트식) */
+.mg-tl::before{content:"";position:absolute;left:0;right:0;top:30px;height:1px;background:rgba(255,255,255,.22)}
+.mg-tl::after{content:"";position:absolute;left:0;right:0;top:2px;height:8px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 1px,transparent 1px 60px)}
+/* 키프레임: 속 빈 원 → 지나갈 때 노랗게 채움 + 링 */
+.mg-kf{position:absolute;top:25px;width:11px;height:11px;margin-left:-6px;border-radius:50%;border:1.5px solid rgba(255,255,255,.65);background:var(--bg);box-sizing:border-box}
 .mg-kf.k1{left:16.66%}.mg-kf.k2{left:50%}.mg-kf.k3{left:83.33%}
-.mg-ph{position:absolute;top:-6px;bottom:-1px;left:0;width:2px;margin-left:-1px;background:var(--yellow);box-shadow:0 0 10px rgba(255,229,138,.6);animation:mgPlay 9s linear infinite}
+.mg-ph{position:absolute;top:-2px;bottom:4px;left:0;width:2px;margin-left:-1px;background:var(--yellow);box-shadow:0 0 10px rgba(255,229,138,.6);animation:mgPlay 9s linear infinite}
 .mg-ph::before{content:"";position:absolute;left:-5px;top:0;width:12px;height:10px;background:var(--yellow);clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%)}
 @keyframes mgPlay{from{left:0}to{left:100%}}
 /* 재생 헤드가 지나갈 때 키프레임과 아래 상자 윗선이 노랗게 켜짐 */
 .mg-kf.k1{animation:mgK1 9s linear infinite}.mg-kf.k2{animation:mgK2 9s linear infinite}.mg-kf.k3{animation:mgK3 9s linear infinite}
-@keyframes mgK1{0%,14%,30%,100%{background:var(--bg);border-color:rgba(255,255,255,.7)}17%,26%{background:var(--yellow);border-color:var(--yellow)}}
-@keyframes mgK2{0%,47%,63%,100%{background:var(--bg);border-color:rgba(255,255,255,.7)}50%,59%{background:var(--yellow);border-color:var(--yellow)}}
-@keyframes mgK3{0%,80%,96%,100%{background:var(--bg);border-color:rgba(255,255,255,.7)}83.5%,92%{background:var(--yellow);border-color:var(--yellow)}}
+@keyframes mgK1{0%,14%,30%,100%{background:var(--bg);border-color:rgba(255,255,255,.65);box-shadow:none}17%,26%{background:var(--yellow);border-color:var(--yellow);box-shadow:0 0 0 5px rgba(255,229,138,.15),0 0 12px rgba(255,229,138,.5)}}
+@keyframes mgK2{0%,47%,63%,100%{background:var(--bg);border-color:rgba(255,255,255,.65);box-shadow:none}50%,59%{background:var(--yellow);border-color:var(--yellow);box-shadow:0 0 0 5px rgba(255,229,138,.15),0 0 12px rgba(255,229,138,.5)}}
+@keyframes mgK3{0%,80%,96%,100%{background:var(--bg);border-color:rgba(255,255,255,.65);box-shadow:none}83.5%,92%{background:var(--yellow);border-color:var(--yellow);box-shadow:0 0 0 5px rgba(255,229,138,.15),0 0 12px rgba(255,229,138,.5)}}
 .more .mg-why>div:nth-child(1){animation:mgB1 9s linear infinite}.more .mg-why>div:nth-child(2){animation:mgB2 9s linear infinite}.more .mg-why>div:nth-child(3){animation:mgB3 9s linear infinite}
 @keyframes mgB1{0%,14%,32%,100%{border-top-color:var(--tx)}17%,27%{border-top-color:var(--yellow)}}
 @keyframes mgB2{0%,47%,65%,100%{border-top-color:var(--tx)}50%,60%{border-top-color:var(--yellow)}}
