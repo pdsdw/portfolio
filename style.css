@@ -399,3 +399,10 @@ body.page-inner{overflow-x:clip}
   .page-inner .foot .wrap{grid-template-columns:1fr}
   .page-inner .chapter h2{font-size:30px}
 }
+
+/* =====================================================================
+   17. 차가운 톤 페이지 (.page-cool) — planning 전용, 1안 중성 짙은 회색 (2026-12-08)
+   - <body class="page-inner page-cool">인 페이지에만 적용. 홈·production·inhouse는 영향 없음.
+   - 바탕·면·선·글자 변수와 빛 번짐 색만 바꾸고 노랑·산호색 등 강조색은 그대로 둔다.
+   ===================================================================== */
+body.page-cool{--bg:#0e0f11;--s1:#16181b;--s2:#1e2125;--s3:#272a2f;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--tx:#eceef1;--tx2:#c9ccd2;--soft:#9ca1a9;--dim:#6c717a;--glow1:rgba(110,140,220,.16);--glow2:rgba(255,229,138,.07);--band-glow:rgba(110,140,220,.14);--dim-txt:#868b94}

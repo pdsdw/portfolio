@@ -67,9 +67,9 @@ a.part:not(.on):hover strong{color:var(--tx)}
 .orn{display:block;font-family:HookMyeongjo,serif;font-style:normal;font-size:110px;line-height:.7;height:60px;color:var(--yellow);opacity:.55;margin:0 0 1px}
 .ln{display:block;width:44px;height:3px;background:var(--yellow);margin:47px auto 0;border-radius:2px} /* 따옴표~문구 간격 = 문구~밑줄 간격(문구가 띠 가운데로) */
 .hkw-band{background:var(--s1);box-shadow:0 0 0 100vmax var(--s1);clip-path:inset(0 -100vmax);padding-bottom:27px}
-.hkw-band::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1400px;margin-left:-700px;background:radial-gradient(ellipse 50% 60% at 50% 50%,rgba(255,196,120,.14),transparent 70%);pointer-events:none;z-index:0} /* 후킹 띠 빛 14% */
+.hkw-band::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1400px;margin-left:-700px;background:radial-gradient(ellipse 50% 60% at 50% 50%,var(--band-glow,rgba(255,196,120,.14)),transparent 70%);pointer-events:none;z-index:0} /* 후킹 띠 빛 14% (.page-cool에서는 푸른 빛) */
 .hkw-band>*{position:relative;z-index:1}
-.hkw-band .orn{opacity:.6}
+.hkw-band .orn{opacity:.92}
 .hk-link{display:inline-flex;align-items:center;gap:8px;margin-top:30px;padding:10px 20px;border:1px solid rgba(255,255,255,.5);border-radius:999px;background:transparent;color:#fff;font-family:"Pretendard",GmarketSans,sans-serif;font-weight:700;font-size:16px;letter-spacing:-0.01em;line-height:1;text-decoration:none;transition:border-color .2s,box-shadow .2s}
 .hk-link:hover,.hk-link:focus-visible{border-color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 12px 2px rgba(255,255,255,.3),0 0 26px 5px rgba(255,255,255,.12)}
 /* 채널 기획 다시 보기: 가만히 있어도 네온이 천천히 깜빡임
@@ -121,7 +121,7 @@ a.part:not(.on):hover strong{color:var(--tx)}
 .scene{padding:66px 0 25px}
 .scene + .scene{border-top:1px solid var(--line);margin-top:58px}
 .scene p + p{margin-top:16px}
-.scene .scene-note{margin-top:14px;font-size:14px;line-height:1.5;color:var(--dim)}
+.scene .scene-note{margin-top:14px;font-size:14px;line-height:1.5;color:var(--dim-txt,var(--dim))}
 
 /* 그림 상자 공통: 홈 박스(직각·가는 테두리·위쪽 흰 2px) */
 .flow,.sm-t,.gr-card{border:1px solid var(--line);border-top:2px solid var(--tx);border-radius:0;background:rgba(255,255,255,.028)}
@@ -179,7 +179,7 @@ a.part:not(.on):hover strong{color:var(--tx)}
 /* 이전·이후 표(ba) */
 .ba{display:grid;gap:0}
 .ba-h,.ba-r{display:grid;grid-template-columns:88px 1fr 22px 1fr;column-gap:14px;align-items:center}
-.ba-h{font-size:14px;font-weight:700;color:var(--dim);padding:0 0 8px;border-bottom:1px solid var(--line)}
+.ba-h{font-size:14px;font-weight:700;color:var(--dim-txt,var(--dim));padding:0 0 8px;border-bottom:1px solid var(--line)}
 .ba-r{padding:18px 0;border-bottom:1px solid var(--line)}
 .ba-r:last-child{border-bottom:0;padding-bottom:6px}
 .ba-r b{font-size:18px;font-weight:700;color:var(--tx);letter-spacing:-0.02em}
@@ -219,7 +219,7 @@ a.part:not(.on):hover strong{color:var(--tx)}
 .sc-x{font-size:16px;font-weight:700;fill:var(--soft)}
 .sc-note{margin:6px 0 0;padding-top:14px;border-top:1px dashed var(--line2);font-size:15px;color:var(--soft)}
 .sc-note2{margin-top:4px;padding-top:0;border-top:0}
-.sm-note{margin:14px 0 0;font-size:14px;line-height:1.5;color:var(--dim)}
+.sm-note{margin:14px 0 0;font-size:14px;line-height:1.5;color:var(--dim-txt,var(--dim))}
 
 /* 요약 표(sm) */
 .sm{padding:56px 0 64px;position:relative}
@@ -247,23 +247,23 @@ a.part:not(.on):hover strong{color:var(--tx)}
 .gr-card{display:flex;flex-direction:column;padding:30px 34px 28px}
 .gr-cards .gr-card + .gr-card{margin-top:0}
 .gr-tag{align-self:flex-start;font-family:"Pretendard",GmarketSans,sans-serif;font-size:14px;font-weight:700;letter-spacing:-0.01em;line-height:1;border-radius:999px;padding:7px 14px}
-.gr-tag.t1{background:#fff;color:#111}
+.gr-tag.t1{background:#fff;color:#111;border:1px solid #fff}
 .gr-tag.t2{background:transparent;color:#fff;border:1px solid #fff}
 .gr-name{margin:16px 0 0;font-size:28px;line-height:1.35;font-weight:700;letter-spacing:-0.04em;color:var(--tx)}
 .gr-name small{display:block;margin-top:4px;font-size:15px;font-weight:500;letter-spacing:-0.01em;color:var(--soft)}
 .gr-num{display:grid;grid-template-columns:1fr 24px 1.15fr;column-gap:12px;align-items:center;margin-top:22px;padding:22px 24px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:0}
 .gr-num i{font-style:normal;text-align:center;color:var(--dim);font-size:20px}
-.gr-num span{display:block;font-size:14px;font-weight:700;color:var(--dim);margin-bottom:6px}
+.gr-num span{display:block;font-size:14px;font-weight:700;color:var(--dim-txt,var(--dim));margin-bottom:6px}
 .gr-num .bf p{margin:0;font-size:18px;line-height:1.5;color:var(--soft);letter-spacing:-0.02em}
 .gr-num .af p{margin:0;font-size:38px;line-height:1.15;font-weight:700;color:var(--yellow);letter-spacing:-0.04em}
 .gr-ul{list-style:none;margin:22px 0 0;padding:0}
 .gr-ul li{position:relative;padding-left:16px;font-size:16.5px;line-height:1.7;color:var(--tx2);text-wrap:pretty}
 .gr-ul li + li{margin-top:8px}
 .gr-ul li::before{content:"";position:absolute;left:0;top:.78em;width:5px;height:5px;border-radius:50%;background:var(--soft)}
-.gr-old{margin:auto 0 0;padding-top:18px;font-size:14px;line-height:1.5;color:var(--dim)}
+.gr-old{margin:auto 0 0;padding-top:18px;font-size:14px;line-height:1.5;color:var(--dim-txt,var(--dim))}
 .gr-sum{margin:22px 0 0;padding:20px 28px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:0;text-align:center;font-size:19px;line-height:1.6;color:var(--tx2)}
 .gr-sum b{font-size:26px;font-weight:700;color:var(--yellow);letter-spacing:-0.03em;margin-left:6px}
-.gr-note{margin:14px 0 0;font-size:14px;line-height:1.5;color:var(--dim)}
+.gr-note{margin:14px 0 0;font-size:14px;line-height:1.5;color:var(--dim-txt,var(--dim))}
 
 /* 맺음 질문 */
 .close-q{max-width:1100px;margin:0 auto;padding:48px 0 36px;text-align:center}
@@ -347,7 +347,7 @@ a.part:not(.on):hover .part-no{border-color:rgba(255,255,255,.6);color:var(--tx)
 .p2-case>*{position:relative;z-index:1}
 .p2-case .p2-v{position:static}
 .p2-case .p2-vlabel{margin:0 0 10px;font-size:15px;font-weight:700;color:var(--soft);letter-spacing:-0.01em}
-.p2-case .p2-vlabel small{font-weight:500;font-size:14px;color:var(--dim);margin-left:4px}
+.p2-case .p2-vlabel small{font-weight:500;font-size:14px;color:var(--dim-txt,var(--dim));margin-left:4px}
 .p2-case .p2-vlabel small.sub{display:block;margin:2px 0 0}
 .p2-case .p2-vblock + .p2-vblock{margin-top:36px}
 .p2-case .clip-v{aspect-ratio:16/9}
@@ -391,7 +391,7 @@ a.part:not(.on):hover .part-st,a.part:not(.on):focus-visible .part-st{box-shadow
 a.part:not(.on):hover .part-no{border-color:#fff;color:#fff}
 </style>
 </head>
-<body class="page-inner">
+<body class="page-inner page-cool">
 
 <nav class="nav" aria-label="주요 메뉴">
   <div class="wrap">
@@ -696,7 +696,7 @@ a.part:not(.on):hover .part-no{border-color:#fff;color:#fff}
     <div class="p2-photo"><img src="https://pdsdw.github.io/portfolio/images/bpt-uniform.jpg" alt="비즈니스 PT 유니폼을 입은 트레이너 신동욱" width="1689" height="2426" loading="lazy"></div>
     <div>
       <div class="p2-stats">
-        <div><b>1년 2개월</b><span>트레이너로 일한 기간</span><small class="sub">선발 이후 기간 · 선발 전 수강·교육·시험 제외</small></div>
+        <div><b>1년 2개월</b><span>트레이너로 일한 기간</span><small class="sub">선발 이후 기간 · 선발 전 <span style="white-space:nowrap">수강·교육·시험 제외</span></small></div>
         <div><b>약&nbsp;25명</b><span>한 달에 맡은 수강생</span></div>
         <div><b>약&nbsp;80~90명</b><span>누적 수강생</span></div>
       </div>
