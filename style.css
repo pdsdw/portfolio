@@ -263,6 +263,8 @@ body.page-inner{overflow-x:clip}
 .page-inner .q{font-size:52px;line-height:1.32;letter-spacing:-0.04em;font-weight:700;color:#fff;margin:0}
 .page-inner .qa-line{margin:41px 0 37px}
 .page-inner .a{margin:0;font-size:28px;line-height:1.55;font-weight:500;color:#fff;letter-spacing:-0.025em}
+/* Q&A 답변의 파란 형광펜: 글자 위아래 여백이 같도록(위로 삐져나옴 보정) */
+.page-inner .a .hl{background:linear-gradient(var(--blue),var(--blue)) left top/100% 32px no-repeat;padding:3px 6px 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 /* 담당 파트(세로 타임라인) */
 .page-inner .body2{padding:82px 0 41px}
@@ -302,6 +304,8 @@ body.page-inner{overflow-x:clip}
 .page-inner .role.main{font-weight:700;color:var(--tx)}
 .page-inner .part-hl .part-dt,.page-inner .part-hl .role,.page-inner .part-hl .role.main{color:#16181d}
 .page-inner .part-hl .role + .role::before{color:#5b606b}
+/* 담당 파트 형광: 본문 형광과 같은 두께·색(2026-12-06) */
+.page-inner .part-hl{line-height:1;padding:4.5px 12px .5px;background:var(--yellow)}
 .page-inner .note dl{display:grid;grid-template-columns:108px 1fr;gap:8px 21px;margin:0;padding-left:12px}
 .page-inner .note dt{font-size:16px;color:var(--soft);padding-top:2px;line-height:34.2px}
 .page-inner .note dd{margin:0;font-size:19px;line-height:1.8;font-weight:500;color:var(--tx2);letter-spacing:-0.19px}
