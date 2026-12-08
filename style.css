@@ -192,7 +192,20 @@ h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-0.02em}
 .gate-card .d{margin:0;font-size:17px;color:var(--tx2);line-height:1.7}
 .gate-card .for{margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:16px;color:var(--soft);line-height:1.7}
 .gate-card .for b{display:block;color:var(--tx);font-size:15px;margin-bottom:2px}
-.tl-sec{padding:84px 0 0}
+/* 02 입구 질문 카드(2열x2행) */
+.gate-row.gate-q{grid-template-columns:repeat(2,1fr);gap:28px}
+.gate-card.gq{text-decoration:none;color:var(--tx);padding:52px 44px 48px;min-height:390px;border-top-width:3px;transition:background .2s,border-color .2s}
+.gate-card.gq .chip{align-self:flex-start;font-size:16px;font-weight:700;color:var(--yellow);line-height:1.5;border:1.5px solid rgba(255,229,138,.45);border-radius:999px;padding:6px 16px 4px}
+.gate-card.gq h3{font-size:32px;line-height:1.45;margin:26px 0 0;color:var(--tx)}
+.gate-card.gq .go{align-self:flex-start;margin-top:auto;display:inline-flex;font-size:18px;font-weight:700;background:#fff;color:#111;border-radius:8px;padding:15px 24px 13px;line-height:1;transition:background .2s}
+.gate-card.gq::after{content:none}
+.gate-card.gq .gap{flex:1;min-height:32px}
+.gate-card.gq:hover{border-top-color:var(--yellow);background:rgba(255,255,255,.055)}
+.gate-card.gq:hover .go{background:var(--yellow)}
+.gate-order{margin:30px 0 0;text-align:center;font-size:17px}
+.gate-order a{color:var(--soft);text-decoration:none}
+.gate-order a:hover{color:var(--tx)}
+.tl-sec{padding:200px 0 0}
 .tl-item{display:grid;grid-template-columns:220px 48px 1fr;padding-bottom:40px}
 .tl-item:last-child{padding-bottom:0}
 .tl-when{padding-top:26px;text-align:right;padding-right:22px}
@@ -399,6 +412,9 @@ body.page-inner{overflow-x:clip}
   .page-inner .foot .wrap{grid-template-columns:1fr}
   .page-inner .chapter h2{font-size:30px}
 }
+
+/* 16-1. Q&A 박스 아래 안내 문장 (.qa-note) — 박스 하단 경계선 바로 아래에 붙는 작은 글씨, planning PART 1 */
+.page-inner .qa-note{margin:14px 0 0 84px;font-size:18px;line-height:1.5;font-weight:500;letter-spacing:-0.015em;color:var(--soft)}
 
 /* =====================================================================
    17. 차가운 톤 페이지 (.page-cool) — planning 전용, 1안 중성 짙은 회색 (2026-12-08)

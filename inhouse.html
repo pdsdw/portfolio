@@ -469,6 +469,7 @@
 #company-channel .cc .nx-more span{display:inline-block;margin-left:6px;animation:chbArrow .8s infinite ease-in-out}
 @media (prefers-reduced-motion:reduce){#company-channel .cc .nx-more span{animation:none}}
 </style>
+<script src="enter.js"></script>
 </head>
 <body class="page-inner">
 
@@ -484,14 +485,7 @@
   </div>
 </nav>
 
-<header class="hero" id="top">
-  <div class="wrap">
-    <div class="slot">
-      <strong>첫 화면 자리</strong>
-      한 줄 요약과 대표 영상 2~3개가 들어갈 곳입니다. 본문 장면을 모두 완성한 뒤에 채웁니다.
-    </div>
-  </div>
-</header>
+<div id="top"></div>
 
 <!-- 장 제목 -->
 <div class="chapter" id="inhouse">
@@ -654,8 +648,8 @@
         <div class="g"><div class="gl b">기획<small>지금 여기</small></div><div class="gl k">성과<small>다음 메뉴</small></div></div>
         <div class="g nodes">
           <div class="s"><span class="dot">1</span><div class="c"><h4>개인 브랜딩 채널</h4><p>영상별 기획 의도를 아래 영상에서 보실 수 있습니다.</p><a class="ft ft-go" href="#ceo-talk" data-go="ceo">아래 영상에서 ↓</a></div></div>
-          <div class="s hot"><span class="dot">2</span><div class="c"><h4>회사 채널</h4><p>설계부터 운영이 자리 잡기까지의 과정입니다.</p><a class="mg-btn" href="#company-channel">설계 보러 가기<i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></div>
-          <div class="s"><span class="dot">3</span><a class="c k" href="planning.html"><h4>채널 성장과 기획력</h4><p>두 채널의 성장 결과입니다. 영상을 보신 뒤 확인해 주세요.</p><span class="ft">성과 보러 가기 →</span></a></div>
+          <div class="s hot"><span class="dot">2</span><div class="c"><h4>회사 채널</h4><p>설계부터 운영이 자리 잡기까지의 과정입니다.</p><a class="mg-btn" href="#company-channel" data-glide>설계 보러 가기<i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></div>
+          <div class="s"><span class="dot">3</span><a class="c k" href="planning.html?from=part2#part1"><h4>채널 성장과 기획력</h4><p>두 채널의 성장 결과입니다. 영상을 보신 뒤 확인해 주세요.</p><span class="ft">성과 보러 가기 →</span></a></div>
         </div>
       </div>
     </div>
@@ -718,7 +712,7 @@
         </div>
         <p class="psy-key"><span><i class="on" style="display:inline-block;width:16px;height:16px;border-radius:50%;background:#ffe58a"></i>중심으로 다룬 축</span><span><i style="display:inline-block;width:16px;height:16px;border-radius:50%;background:rgba(255,229,138,.34)"></i>보조로 다룬 축</span></p>
         <div class="bg2-text"><p>다만 이 심리는 문장 그대로 말하면 설명에 그칩니다. 그래서 근거로 믿게 하고, 같은 처지의 사람들 이야기로 공감하게 하고, 같은 주제를 먼저 다뤄 온 사람과의 대화로 신뢰를 쌓고, 대표님의 진솔한 이야기로 마음을 열게 했습니다. 재직 기간에는 이 채널의 영상 약&nbsp;300편을 제작했습니다(현재 채널의 약&nbsp;400편에는 퇴사 이후 영상이 포함되어 있습니다).</p></div>
-        <div class="bg2-text cm-lead"><p>개인 브랜딩이 시청자에게 닿았는지는 구독자 성장률과 댓글로 가늠해 볼 수 있습니다. 성장률은 <a href="planning.html">「채널 성장과 기획력」</a>에서 다루고, 여기서는 댓글을 살펴봅니다. 영상을 공개할 때마다 100~300개의 댓글이 달렸고, 대부분의 반응은 아래와 같았습니다.</p></div>
+        <div class="bg2-text cm-lead"><p>개인 브랜딩이 시청자에게 닿았는지는 구독자 성장률과 댓글로 가늠해 볼 수 있습니다. 성장률은 <a href="planning.html?from=part2#part1">「채널 성장과 기획력」</a>에서 다루고, 여기서는 댓글을 살펴봅니다. 영상을 공개할 때마다 100~300개의 댓글이 달렸고, 대부분의 반응은 아래와 같았습니다.</p></div>
         <figure class="cm" id="cm1">
           <div class="cm-box" id="cm1-box"><img src="https://pdsdw.github.io/portfolio/images/Reactions_to_CEO_Park_comment.png" alt="대표 영상에 달린 시청자 댓글 캡처, 댓글 121개 중 일부" loading="lazy" width="868" height="3774"></div>
           <figcaption>한 영상의 댓글 일부</figcaption>
@@ -1062,7 +1056,7 @@
 <p>이렇게 운영 체계가 자리 잡은 채널은 구독자 1만 명 무렵부터 회사의 실제 성과로 이어지기 시작했고, 제가 퇴사하기 전까지 <mark>구독자 2만 4천 명</mark>으로 성장했습니다.</p>
 </div>
 <div class="bv one"><div class="vone"><div class="clip-v" data-id="agbG0_QNBSo" data-title="구독자 1만 감사 영상"><img src="https://i.ytimg.com/vi/agbG0_QNBSo/maxresdefault.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<400&&!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/agbG0_QNBSo/hqdefault.jpg'}"><button type="button" class="clip-btn" aria-label="구독자 1만 감사 영상 재생"><span class="clip-play" aria-hidden="true"></span></button></div><div class="vinfo"><h3>구독자 1만 감사 영상</h3><div class="cast"><span class="cast-t">영업본부장</span><span class="cast-t">팀장</span><span class="cast-t">대표</span></div></div></div></div>
-<div class="gonext"><a class="nx" href="planning.html"><div><p class="nx-l">다음 메뉴 · 채널 성장과 기획력</p><p class="nx-h">구독자 1만 명 이후,<br>이 채널이 <em>회사의 성과</em>로 이어진 과정</p></div><span class="mg-btn">성과 보러 가기<i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a></div>
+<div class="gonext"><a class="nx" href="planning.html?from=part2#part1"><div><p class="nx-l">다음 메뉴 · 채널 성장과 기획력</p><p class="nx-h">구독자 1만 명 이후,<br>이 채널이 <em>회사의 성과</em>로 이어진 과정</p></div><span class="mg-btn">성과 보러 가기<i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span></a></div>
 <p class="nx-more">아래에는 <b>모션그래픽</b> 작업이 이어집니다 <span aria-hidden="true">↓</span></p>
 </div></div>
 </div></div></div>
