@@ -18,6 +18,10 @@
     }
     if(!id||id==='top') return 0;
     var el=document.getElementById(id); if(!el) return 0;
+    if(id==='chan-intro'){ /* 채널 배경: 위의 '잠깐, 여기는 꼭 읽어 주세요' 띠는 지나치고, '채널 배경' 태그가 메뉴 바로 아래에 오게 도착 */
+      var tg=el.querySelector('.chan-tag');
+      if(tg) return Math.max(0,Math.min(maxY(),tg.getBoundingClientRect().top+window.pageYOffset-100));
+    }
     var prev=el.previousElementSibling;
     var ref=(prev&&prev.classList.contains('p2-sep'))?prev:el;
     var y=ref.getBoundingClientRect().top+window.pageYOffset;
@@ -32,13 +36,37 @@
      구성: ① 박스 전체에 번지는 노란 빛(블룸) ② 위·아래 경계선의 안쪽 광채 ③ Q·A 글자의 은은한 글로우 */
   function pulse(id){
     var el=(id&&id!=='top')?document.getElementById(id):document.querySelector('.hook'); /* 맨 위 도착(프로덕션)은 첫 Q&A 박스 */
+    /* 인하우스 채널 배경(#chan-intro)은 흰 바탕 구간: 구간 안의 Q&A 띠가 파란 빛으로 번쩍이고, 끝나면 '채널 배경' 태그 테두리에 선이 한 바퀴 */
+    var sec=null, light=false;
+    if(id==='chan-intro'&&el&&el.querySelector&&el.querySelector('.hook')){sec=el; el=el.querySelector('.hook'); light=true;}
     var qa=el&&el.querySelector&&el.querySelector('.qa');
-    if(!qa||!qa.animate) return;
-    var c='255,255,255', dur=2000, ease='cubic-bezier(.2,.7,.2,1)';
+    if(!qa||!qa.animate){ if(sec) traceTag(sec); return; }
+    var c=light?'63,115,232':'255,255,255', dur=2000, ease='cubic-bezier(.2,.7,.2,1)';
+    /* 흰 바탕 Q&A 띠: 상자에 색을 깔지 않고, 이 띠가 원래 가진 위·아래 파란 네온이 두 번 아주 세게 번쩍입니다 (글자 번짐 없음) */
+    if(light){
+      var nb='0 40px 64px -32px rgba(63,115,232,.7),0 -40px 64px -32px rgba(63,115,232,.7)';
+      var ns2='0 70px 110px -20px rgba(63,115,232,1),0 -70px 110px -20px rgba(63,115,232,1),0 34px 40px -22px rgba(63,115,232,1),0 -34px 40px -22px rgba(63,115,232,1)';
+      var done=function(){traceTag(sec);};
+      try{
+        var nz=el.animate([
+          {opacity:.4,boxShadow:nb,offset:0},
+          {opacity:1,boxShadow:ns2,offset:.14},
+          {opacity:.25,boxShadow:nb,offset:.46},
+          {opacity:1,boxShadow:ns2,offset:.6},
+          {opacity:.4,boxShadow:nb,offset:1}
+        ],{duration:dur,easing:ease,pseudoElement:'::before'});
+        nz.onfinish=nz.oncancel=done;
+      }catch(err){done();}
+      return;
+    }
     var fx=document.createElement('div'); fx.setAttribute('aria-hidden','true');
-    fx.style.cssText='position:absolute;left:0;top:0;right:0;bottom:0;z-index:2;pointer-events:none;opacity:0;mix-blend-mode:screen;'
-      +'background:radial-gradient(ellipse 95% 110% at 40% 50%,rgba('+c+',.5),rgba('+c+',.24) 50%,rgba('+c+',.07) 90%);'
-      +'box-shadow:inset 0 0 90px 10px rgba('+c+',.55);';
+    fx.style.cssText=light
+      ?'position:absolute;left:0;top:0;right:0;bottom:0;z-index:2;pointer-events:none;opacity:0;'
+        +'background:radial-gradient(ellipse 95% 110% at 40% 50%,rgba('+c+',.16),rgba('+c+',.08) 50%,rgba('+c+',.02) 90%);'
+        +'box-shadow:inset 0 0 90px 10px rgba('+c+',.22);'
+      :'position:absolute;left:0;top:0;right:0;bottom:0;z-index:2;pointer-events:none;opacity:0;mix-blend-mode:screen;'
+        +'background:radial-gradient(ellipse 95% 110% at 40% 50%,rgba('+c+',.5),rgba('+c+',.24) 50%,rgba('+c+',.07) 90%);'
+        +'box-shadow:inset 0 0 90px 10px rgba('+c+',.55);';
     el.appendChild(fx);
     /* 두 번 터지는 박자: 세게 → 살짝 꺼짐 → 더 세게 → 사라짐 */
     var pop=[{opacity:0,offset:0},{opacity:1,offset:.14},{opacity:.12,offset:.46},{opacity:1,offset:.6},{opacity:0,offset:1}];
@@ -48,7 +76,7 @@
     tx.forEach(function(t){
       t.animate([{textShadow:glow(0),offset:0},{textShadow:glow(.9),offset:.14},{textShadow:glow(.1),offset:.46},{textShadow:glow(.9),offset:.6},{textShadow:glow(0),offset:1}],{duration:dur,easing:ease});
     });
-    anim.onfinish=anim.oncancel=function(){if(fx.parentNode)fx.parentNode.removeChild(fx);};
+    anim.onfinish=anim.oncancel=function(){if(fx.parentNode)fx.parentNode.removeChild(fx);if(sec)traceTag(sec);};
     /* 박스 빛이 끝나갈 즈음, 바로 아래 안내 문장의 글자가 한 번 번쩍입니다 */
     var nw=el.nextElementSibling, note=nw&&nw.querySelector&&nw.querySelector('.qa-note');
     /* 안내 문장이 없는 곳(인하우스 첫 Q&A)은 바로 아래 '주최 측이 요청한 건 단 한 가지' 띠가 같은 박자로 번쩍입니다.
@@ -117,7 +145,7 @@
       if(!running) return;
       if(t0===null) t0=ts;
       var p=Math.min(1,(ts-t0)/dur), target=pos(to);
-      if(p>.8&&!fpd){fpd=true;focusPull(to);} /* 도착 직전부터 초점 당기기 시작 */
+      if(p>.8&&!fpd){fpd=true;if(to!=='chan-intro')focusPull(to);} /* 도착 직전부터 초점 당기기 시작 (채널 배경은 Q&A 빛 → 태그 선 순서로 대체) */
       window.scrollTo(0,startY+(target-startY)*ease(p));
       if(p<1){raf=requestAnimationFrame(step);return;}
       window.scrollTo(0,target); running=false; de.style.scrollBehavior='';
