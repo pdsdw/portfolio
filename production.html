@@ -345,7 +345,7 @@ var QMAP={"1Og3msTuRZA": "2160p", "h7N49JXdKG8": "1080p", "7b3VxrSf4Ck": "1080p"
 var QSEEN={};
 function qHint(box){
   var q=QMAP[box.dataset.id]; if(!q) return;
-  if(QSEEN[q]) return; QSEEN[q]=1;
+  if(QSEEN[box.dataset.id]) return; QSEEN[box.dataset.id]=1;
   var h=document.createElement('div'); h.className='qh'; h.setAttribute('role','status');
   h.innerHTML='깨끗한 화면 <span class="qh-g" aria-hidden="true">⚙</span> → 화질 → '+q;
   box.appendChild(h);

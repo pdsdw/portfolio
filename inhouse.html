@@ -1185,11 +1185,11 @@ lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.con
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('on'))lbClose();});
 
 /* 화질 안내: 화질 종류별 방문당 1회, 약 7초 */
-var QMAP={"Ql3DPp3wHiY": "2160p", "3vz7UZZKdqM": "2160p", "92s_YotZx1A": "2160p", "BC4OTSl5qMw": "2160p", "np9bCtVzS-o": "2160p", "uCBK1CFyQGU": "2160p", "Sau9RASSPd0": "2160p", "P8k6lF7RvWk": "2160p", "Xjx18VdJ9ik": "2160p", "2S86vE2WQlk": "1080p"};
+var QMAP={"Ql3DPp3wHiY": "2160p", "3vz7UZZKdqM": "2160p", "92s_YotZx1A": "2160p", "BC4OTSl5qMw": "2160p", "np9bCtVzS-o": "2160p", "uCBK1CFyQGU": "2160p", "Sau9RASSPd0": "2160p", "P8k6lF7RvWk": "2160p", "Xjx18VdJ9ik": "2160p", "2S86vE2WQlk": "1080p","0NS8_AGXd-Q":"2160p","EFPkevHAR9E":"2160p","LGlN-HmqHNc":"2160p","n-Z5yLlzEns":"2160p","1zEXyU7uzno":"2160p","NjLN0b86TgI":"2160p","qPJgWPoTVSo":"2160p"};
 var QSEEN={};
 function qHint(box){
   var q=QMAP[box.dataset.id]; if(!q) return;
-  if(QSEEN[q]) return; QSEEN[q]=1;
+  if(QSEEN[box.dataset.id]) return; QSEEN[box.dataset.id]=1;
   var h=document.createElement('div'); h.className='qh'; h.setAttribute('role','status');
   h.innerHTML='깨끗한 화면 <span class="qh-g" aria-hidden="true">⚙</span> → 화질 → '+q;
   box.appendChild(h);
