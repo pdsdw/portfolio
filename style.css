@@ -61,12 +61,13 @@ h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-0.02em}
 /* ===== 4. 대문(홈) : 전체 폭 검정 띠 + 아래쪽 그라데이션 ===== */
 .door{position:relative;background:#000;overflow:hidden}
 .door-pic{position:relative;max-width:1680px;margin:0 auto}
-.door-pic img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,0.104) 2.0%,rgba(0,0,0,0.500) 4.0%,rgba(0,0,0,0.896) 6.0%,#000 8.0%,#000 78%,rgba(0,0,0,0.995) 79.8%,rgba(0,0,0,0.965) 81.7%,rgba(0,0,0,0.896) 83.5%,rgba(0,0,0,0.790) 85.3%,rgba(0,0,0,0.653) 87.2%,rgba(0,0,0,0.500) 89.0%,rgba(0,0,0,0.347) 90.8%,rgba(0,0,0,0.210) 92.7%,rgba(0,0,0,0.104) 94.5%,rgba(0,0,0,0.035) 96.3%,rgba(0,0,0,0.005) 98.2%,transparent 100%);mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,0.104) 2.0%,rgba(0,0,0,0.500) 4.0%,rgba(0,0,0,0.896) 6.0%,#000 8.0%,#000 78%,rgba(0,0,0,0.995) 79.8%,rgba(0,0,0,0.965) 81.7%,rgba(0,0,0,0.896) 83.5%,rgba(0,0,0,0.790) 85.3%,rgba(0,0,0,0.653) 87.2%,rgba(0,0,0,0.500) 89.0%,rgba(0,0,0,0.347) 90.8%,rgba(0,0,0,0.210) 92.7%,rgba(0,0,0,0.104) 94.5%,rgba(0,0,0,0.035) 96.3%,rgba(0,0,0,0.005) 98.2%,transparent 100%)}
+.door-pic img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0.000) 0.0%,rgba(0,0,0,0.055) 2.0%,rgba(0,0,0,0.198) 4.0%,rgba(0,0,0,0.394) 6.0%,rgba(0,0,0,0.606) 8.0%,rgba(0,0,0,0.802) 10.0%,rgba(0,0,0,0.945) 12.0%,rgba(0,0,0,1.000) 14.0%,rgba(0,0,0,1.000) 76.0%,rgba(0,0,0,0.957) 77.5%,rgba(0,0,0,0.844) 79.0%,rgba(0,0,0,0.684) 80.5%,rgba(0,0,0,0.500) 82.0%,rgba(0,0,0,0.316) 83.5%,rgba(0,0,0,0.156) 85.0%,rgba(0,0,0,0.043) 86.5%,rgba(0,0,0,0.000) 88.0%,transparent 100%);mask-image:linear-gradient(to right,rgba(0,0,0,0.000) 0.0%,rgba(0,0,0,0.055) 2.0%,rgba(0,0,0,0.198) 4.0%,rgba(0,0,0,0.394) 6.0%,rgba(0,0,0,0.606) 8.0%,rgba(0,0,0,0.802) 10.0%,rgba(0,0,0,0.945) 12.0%,rgba(0,0,0,1.000) 14.0%,rgba(0,0,0,1.000) 76.0%,rgba(0,0,0,0.957) 77.5%,rgba(0,0,0,0.844) 79.0%,rgba(0,0,0,0.684) 80.5%,rgba(0,0,0,0.500) 82.0%,rgba(0,0,0,0.316) 83.5%,rgba(0,0,0,0.156) 85.0%,rgba(0,0,0,0.043) 86.5%,rgba(0,0,0,0.000) 88.0%,transparent 100%)}
+.door-pic::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to right,rgba(0,0,0,.9) 0%,rgba(0,0,0,.84) 18%,rgba(0,0,0,.68) 34%,rgba(0,0,0,.42) 46%,rgba(0,0,0,.14) 57%,transparent 66%);-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
 .door::after{content:"";position:absolute;left:0;right:0;bottom:0;height:35%;background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none;z-index:0}
 .door .over{position:absolute;inset:0;display:flex;align-items:center;z-index:1}
 .door .over .wrap{width:100%}
 .door-text{max-width:680px;color:#fff}
-.door .eyebrow{display:inline-block;font-size:16px;font-weight:500;letter-spacing:.12em;color:var(--yellow);margin-bottom:clamp(10px,1vw,16px)}
+.door .eyebrow{display:block;font-family:"GmarketSans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:18px;font-weight:500;line-height:1;letter-spacing:0;color:var(--yellow);margin-bottom:2px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .door h1{font-size:clamp(30px,2.3vw,39px);line-height:1.42;font-weight:700;text-shadow:0 2px 14px rgba(0,0,0,.45)}
 .door p{margin:clamp(18px,1.7vw,28px) 0 0;font-size:20px;line-height:1.7;color:rgba(255,255,255,.88);text-shadow:0 1px 10px rgba(0,0,0,.5)}
 .door .mk{background:linear-gradient(var(--yellow),var(--yellow)) left top/100% calc(100% - .11em) no-repeat;color:#16181d;text-shadow:none;padding:.11em .14em 0;margin-right:.12em;border-radius:3px 6px 4px 7px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
@@ -194,13 +195,23 @@ h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-0.02em}
 .gate-card .for b{display:block;color:var(--tx);font-size:15px;margin-bottom:2px}
 /* 02 입구 질문 카드(2열x2행) */
 .gate-row.gate-q{grid-template-columns:repeat(2,1fr);gap:28px}
-.gate-card.gq{text-decoration:none;color:var(--tx);padding:52px 44px 48px;min-height:390px;border-top-width:3px;transition:background .2s,border-color .2s}
+.gate-card.gq{position:relative;z-index:1;text-decoration:none;color:var(--tx);padding:52px 44px 48px;min-height:390px;border-top-width:3px;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease,background .28s ease}
 .gate-card.gq .chip{align-self:flex-start;font-size:16px;font-weight:700;color:var(--yellow);line-height:1.5;border:1.5px solid rgba(255,229,138,.45);border-radius:999px;padding:6px 16px 4px}
 .gate-card.gq h3{font-size:32px;line-height:1.45;margin:26px 0 0;color:var(--tx)}
 .gate-card.gq .go{align-self:flex-start;margin-top:auto;display:inline-flex;font-size:18px;font-weight:700;background:#fff;color:#111;border-radius:8px;padding:15px 24px 13px;line-height:1;transition:background .2s}
-.gate-card.gq::after{content:none}
+.gate-card.gq::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.22),rgba(255,255,255,0) 70%);opacity:0;transition:opacity .28s ease;pointer-events:none;z-index:0}
+.gate-card.gq>*{position:relative;z-index:1}
+.gate-card.gq .ic{position:absolute;right:44px;top:50%;width:112px;height:112px;margin-top:-56px;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;color:rgba(239,236,230,.16);pointer-events:none;transition:color .28s ease,transform .28s ease}
+.gate-card.gq:hover .ic{color:var(--yellow);transform:scale(1.07)}
 .gate-card.gq .gap{flex:1;min-height:32px}
-.gate-card.gq:hover{border-top-color:var(--yellow);background:rgba(255,255,255,.055)}
+.gate-card.gq:hover{transform:translateY(-8px);background:rgba(255,255,255,.05);box-shadow:0 22px 34px rgba(0,0,0,.55),0 0 40px rgba(255,255,255,.08)}
+.gate-card.gq:hover::after{opacity:1}
+.gate-card.gq::before{content:"";position:absolute;inset:-3px -1px -1px -1px;pointer-events:none;z-index:2;background:linear-gradient(var(--yellow),var(--yellow)) center top/0% 3px no-repeat,linear-gradient(var(--yellow),var(--yellow)) center bottom/0% 2px no-repeat,linear-gradient(var(--yellow),var(--yellow)) left center/2px 0% no-repeat,linear-gradient(var(--yellow),var(--yellow)) right center/2px 0% no-repeat;transition:background-size .6s cubic-bezier(.2,.7,.2,1)}
+.gate-card.gq:hover::before{background-size:100% 3px,100% 2px,2px 100%,2px 100%}
+.gate{position:relative;overflow-x:clip}
+.gate-row.gate-q{position:relative}
+.gate-row.gate-q::before{content:"";position:absolute;left:50%;top:50%;width:1500px;height:1000px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(255,196,120,.14) 0%,rgba(255,196,120,.06) 40%,rgba(255,196,120,0) 70%);pointer-events:none;z-index:0}
+@media (prefers-reduced-motion:reduce){.gate-card.gq,.gate-card.gq::after,.gate-card.gq::before{transition:none}.gate-card.gq:hover{transform:none}}
 .gate-card.gq:hover .go{background:var(--yellow)}
 .gate-order{margin:30px 0 0;text-align:center;font-size:17px}
 .gate-order a{color:var(--soft);text-decoration:none}
