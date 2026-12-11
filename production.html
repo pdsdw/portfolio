@@ -71,7 +71,15 @@
 .mth.empty{display:flex;align-items:center;justify-content:center;color:#c7cbd3;font-size:16px;border:1.5px dashed #c7cbd3;background:#f4f5f7}
 /* MORE WORKS 빈 카드 두 줄 (inhouse.html과 동일) */
 .page-inner .mc-soon>div{text-align:center;line-height:1.4}
+.page-inner .mc-soon .nb{white-space:nowrap}
 .page-inner .mc-soon small{display:block;margin-top:2px;line-height:1.4;font-family:GmarketSans,sans-serif;font-weight:500;font-size:15px;letter-spacing:-0.01em;opacity:.75}
+
+/* 화질 안내 (대표 영상 재생 시작 시) */
+.qh{position:absolute;right:14px;bottom:66px;z-index:5;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;background:#fff;color:#16181d;font-family:"Pretendard",GmarketSans,sans-serif;font-weight:700;font-size:15px;line-height:1.2;white-space:nowrap;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.qh.on{opacity:1;transform:none}
+.qh .qh-g{display:inline-block;animation:qhSpin 1.1s ease-in-out 2}
+@keyframes qhSpin{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
+@media (prefers-reduced-motion:reduce){.qh{transition:none}.qh .qh-g{animation:none}}
 </style>
 <script src="enter.js"></script>
 </head>
@@ -311,7 +319,7 @@
 <div class="mc"><div class="clip-v" data-id="wy8MPLHI3qQ" data-title="모우트(MOAT) 가을(Fall) 시즌 컬렉션"><img src="https://i.ytimg.com/vi/wy8MPLHI3qQ/maxresdefault.jpg" alt="" loading="lazy"><button type="button" class="clip-btn" aria-label="모우트(MOAT) 가을(Fall) 시즌 컬렉션 재생"><span class="clip-play" aria-hidden="true"></span></button></div><h3>모우트(MOAT) 가을(Fall) 시즌 컬렉션</h3><div class="tags"><span class="tag-w">해외모델</span><span class="tag-en">패션 필름</span><a class="tag-yt" href="https://www.youtube.com/watch?v=wy8MPLHI3qQ" target="_blank" rel="noopener" aria-label="YouTube에서 보기"><i class="yi"></i>YouTube</a></div><p class="mpart"><span class="part-dt">담당 파트</span><span class="role main">메인 촬영</span><span class="role main">메인 편집</span></p></div>
 <div class="mc"><div class="clip-v" data-id="Xh_8sDFTSo4" data-title="나이키 A FEEL FOR EVERY YOU 캠페인 옥외 광고 Making Film"><img src="https://i.ytimg.com/vi/Xh_8sDFTSo4/maxresdefault.jpg" alt="" loading="lazy"><button type="button" class="clip-btn" aria-label="나이키 A FEEL FOR EVERY YOU 캠페인 옥외 광고 Making Film 재생"><span class="clip-play" aria-hidden="true"></span></button></div><h3>나이키 A FEEL FOR EVERY YOU 캠페인 옥외 광고 Making Film</h3><div class="tags"><span class="tag-w">나이키 캠페인</span><span class="tag-en">타임랩스 촬영</span><a class="tag-yt" href="https://www.youtube.com/watch?v=Xh_8sDFTSo4" target="_blank" rel="noopener" aria-label="YouTube에서 보기"><i class="yi"></i>YouTube</a></div><p class="mpart"><span class="part-dt">담당 파트</span><span class="role main">메인 촬영</span><span class="role">편집</span></p></div>
 <div class="mc"><div class="clip-v" data-id="x3mK05mY3mw" data-title="정책 홍보 공익광고 ‘탄소 중립 실천 포인트제’ 환경부"><img src="https://i.ytimg.com/vi/x3mK05mY3mw/maxresdefault.jpg" alt="" loading="lazy"><button type="button" class="clip-btn" aria-label="정책 홍보 공익광고 ‘탄소 중립 실천 포인트제’ 환경부 재생"><span class="clip-play" aria-hidden="true"></span></button></div><h3>정책 홍보 공익광고 ‘탄소 중립 실천 포인트제’ 환경부</h3><div class="tags"><span class="tag-w">환경부 발주</span><span class="tag-en">환경캠페인 영상</span><a class="tag-yt" href="https://www.youtube.com/watch?v=x3mK05mY3mw" target="_blank" rel="noopener" aria-label="YouTube에서 보기"><i class="yi"></i>YouTube</a></div><p class="mpart"><span class="part-dt">담당 파트</span><span class="role main">메인 촬영</span><span class="role main">메인 편집</span></p></div>
-<div class="mc-soon" aria-label="포트폴리오 추가 중"><div>포트폴리오 추가 중입니다<small>(다음 작업이 이 자리에 들어옵니다)</small></div></div>
+<div class="mc-soon" aria-label="프로덕션 근무 6년간 약 200건의 프로젝트, 약 800편의 영상 제작에 참여했습니다"><div><span class="nb">프로덕션 근무 6년간 약 200건의 프로젝트,</span><br><span class="nb">약 800편의 영상 제작에 참여했습니다</span></div></div>
 </div>
 <div class="nextmenu"><a class="nx" href="inhouse.html?from=bottom"><div><p class="nx-l">다음 메뉴 · 기업 유튜브</p><p class="nx-h">촬영감독에서 인하우스 PD로,<br>회사 채널을 처음부터 세운 과정</p></div><span class="nx-b">기업 유튜브로 이동 →</span></a></div>
 </div></section>
@@ -332,6 +340,18 @@
 </footer>
 
 <script>
+/* 화질 안내: 화질 종류별 방문당 1회, 약 7초 */
+var QMAP={"1Og3msTuRZA": "2160p", "h7N49JXdKG8": "1080p", "7b3VxrSf4Ck": "1080p", "Tn_wRjJcqLk": "1080p"};
+var QSEEN={};
+function qHint(box){
+  var q=QMAP[box.dataset.id]; if(!q) return;
+  if(QSEEN[q]) return; QSEEN[q]=1;
+  var h=document.createElement('div'); h.className='qh'; h.setAttribute('role','status');
+  h.innerHTML='깨끗한 화면 <span class="qh-g" aria-hidden="true">⚙</span> → 화질 → '+q;
+  box.appendChild(h);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.add('on');});});
+  setTimeout(function(){h.classList.remove('on');setTimeout(function(){h.remove();},500);},7000);
+}
 document.querySelectorAll('.video[data-id]').forEach(function(box){
   var id = box.dataset.id, title = box.dataset.title;
   var img = document.createElement('img');
@@ -352,6 +372,7 @@ document.querySelectorAll('.video[data-id]').forEach(function(box){
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     box.innerHTML = '';
     box.appendChild(f);
+    qHint(box);
   });
   box.appendChild(img);
   box.appendChild(btn);

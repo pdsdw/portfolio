@@ -343,6 +343,16 @@
 @keyframes chbArrow{0%,100%{transform:translateY(-4px)}50%{transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){#chan-intro .chb-y,#chan-intro .chb-ar{animation:none}}
 #chan-intro .chan-sub mark,#chan-intro .chan-body mark{background:linear-gradient(#bcd3ff,#bcd3ff) left top/100% 25px no-repeat;padding:4px 3px 2px;color:#111216}
+/* 채널 배경 안 Q&A 띠 (회사 채널 설계의 Q&A와 같은 방식: 흰 바탕 + 위아래 파란 네온이 들어왔다 나왔다) */
+#chan-intro .chan-pre .chan-sub{margin-bottom:0;padding-bottom:6px;border:0}
+#chan-intro .hook{margin-top:76px;background:#fff;border:0;box-shadow:none;color:#15161a}
+#chan-intro .hook::before{background:none;pointer-events:none;box-shadow:0 40px 64px -32px rgba(63,115,232,.7),0 -40px 64px -32px rgba(63,115,232,.7);animation:ccNeon 3s ease-in-out infinite;will-change:opacity}
+@media (prefers-reduced-motion:reduce){#chan-intro .hook::before{animation:none}}
+#chan-intro .hook .mk.q-mk,#chan-intro .hook .mk.a-mk{color:#15161a}
+#chan-intro .hook .q{color:#111216}
+#chan-intro .hook .a{color:#2c2e33}
+#chan-intro .hook .qa-line{background:#b9bdc8}
+#chan-intro .chan-post{padding-top:66px}
 /* 채널 배경 본문 한정: 맡은 일과 진단과 같은 양끝 정렬 */
 #chan-intro .chan-body:not(.roles) p{text-align:justify;word-break:break-all;text-wrap:wrap}
 #chan-intro .chan-body .nb{white-space:nowrap}
@@ -468,6 +478,13 @@
 #company-channel .cc .nx-more b{font-weight:700;color:#111216}
 #company-channel .cc .nx-more span{display:inline-block;margin-left:6px;animation:chbArrow .8s infinite ease-in-out}
 @media (prefers-reduced-motion:reduce){#company-channel .cc .nx-more span{animation:none}}
+
+/* 화질 안내 (대표 영상 재생 시작 시) */
+.qh{position:absolute;right:14px;bottom:66px;z-index:5;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;background:#fff;color:#16181d;font-family:"Pretendard",GmarketSans,sans-serif;font-weight:700;font-size:15px;line-height:1.2;white-space:nowrap;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.qh.on{opacity:1;transform:none}
+.qh .qh-g{display:inline-block;animation:qhSpin 1.1s ease-in-out 2}
+@keyframes qhSpin{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
+@media (prefers-reduced-motion:reduce){.qh{transition:none}.qh .qh-g{animation:none}}
 </style>
 <script src="enter.js"></script>
 </head>
@@ -612,9 +629,15 @@
     <div class="chb-y" aria-hidden="true"><div class="wrap"><span class="chb-t">잠깐, 여기는 꼭 읽어 주세요 <span class="chb-ar">↓</span></span></div></div>
   </div>
   <div class="wrap">
-    <div class="chan-in">
+    <div class="chan-in chan-pre">
       <span class="chan-tag">채널 배경</span>
       <p class="chan-sub">이 페이지의 영상은 모두 인하우스 PD로 근무하며 제작했습니다.<br><mark>배경을 알고 보시면, 각 영상의 기획 맥락이 더 잘 보입니다.</mark></p>
+    </div>
+  </div>
+  <div class="hook glowbox"><div class="wrap"><div class="q-tag"><span class="order" title="순서는 나중에 지정합니다"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10V2M1.5 4l2-2 2 2M8.5 2v8M6.5 8l2 2 2-2"/></svg>순서 지정 예정</span><span></span></div>
+  <div class="qa"><span class="mk q-mk">Q.</span><h3 class="q">기획하는 PD는 많은데, 실제로 끝까지 끌고 가는 PD는 드물더라고요.</h3><div class="qa-line"></div><span class="mk a-mk">A.</span><p class="a">믿고 맡겨 주신 대표님이 계셨습니다.<br>기획은 아이디어를 내는 것보다 끝까지 끌고 가는 일이 더 어렵다는 걸 그때 배웠습니다.</p></div></div></div>
+  <div class="wrap chan-post">
+    <div class="chan-in">
       <h2 class="chan-lead">시작은 이랬습니다.</h2>
 
       <div class="chan-body">
@@ -1106,7 +1129,7 @@
 <div class="mc w2"><div class="clip-v" data-id="LpLo_VLBm6E" data-title="다마고치 | 자기계발 최종 편"><img src="https://i.ytimg.com/vi/LpLo_VLBm6E/maxresdefault.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<400&&!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/LpLo_VLBm6E/hqdefault.jpg'}"><button type="button" class="clip-btn" aria-label="다마고치 | 자기계발 최종 편 재생"><span class="clip-play" aria-hidden="true"></span></button></div><h3>다마고치 | 자기계발 최종 편</h3><div class="tags"><span class="tag-w">인생은 실전이다</span><span class="tag-en">다마고치</span><a class="tag-yt" href="https://www.youtube.com/watch?v=LpLo_VLBm6E" target="_blank" rel="noopener" aria-label="YouTube에서 보기"><i class="yi"></i>YouTube</a></div></div>
 <div class="mc w2"><div class="clip-v" data-id="Ir3Qq65aJNY" data-title="헌혈 244회차 방문 '인생은 실전이다' 강다현"><img src="https://i.ytimg.com/vi/Ir3Qq65aJNY/maxresdefault.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<400&&!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/Ir3Qq65aJNY/hqdefault.jpg'}"><button type="button" class="clip-btn" aria-label="헌혈 244회차 방문 '인생은 실전이다' 강다현 재생"><span class="clip-play" aria-hidden="true"></span></button></div><h3>헌혈 244회차 방문 '인생은 실전이다' 강다현</h3><div class="tags"><span class="tag-w">인생은 실전이다</span><span class="tag-en">다마고치</span><a class="tag-yt" href="https://www.youtube.com/watch?v=Ir3Qq65aJNY" target="_blank" rel="noopener" aria-label="YouTube에서 보기"><i class="yi"></i>YouTube</a></div></div>
 <div class="mc w2"><div class="clip-v" data-id="bKEs88z21eM" data-title="박대표의 '설국열차와 구독자 이벤트'"><img src="https://i.ytimg.com/vi/bKEs88z21eM/maxresdefault.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<400&&!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/bKEs88z21eM/hqdefault.jpg'}"><button type="button" class="clip-btn" aria-label="박대표의 '설국열차와 구독자 이벤트' 재생"><span class="clip-play" aria-hidden="true"></span></button></div><h3>박대표의 '설국열차와 구독자 이벤트'</h3><div class="tags"><span class="tag-w">인생은 실전이다</span><span class="tag-en">CEO Talk</span><a class="tag-yt" href="https://www.youtube.com/watch?v=bKEs88z21eM" target="_blank" rel="noopener" aria-label="YouTube에서 보기"><i class="yi"></i>YouTube</a></div></div>
-<div class="mc-soon" aria-label="포트폴리오 추가 중"><div>포트폴리오 추가 중입니다<small>(다음 작업이 이 자리에 들어옵니다)</small></div></div>
+<div class="mc-soon" aria-label="포트폴리오 추가 중"><div>포트폴리오 추가 중입니다</div></div>
 </div>
 <div class="nextmenu"><a class="nx" href="planning.html?from=bottom#part1"><div><p class="nx-l">다음 메뉴 · 성과와 가능성</p><p class="nx-h">이 채널이 회사에 가져다준 성과와,<br>다시 만들 수 있는 근거</p></div><span class="nx-b">성과와 가능성으로 이동 →</span></a></div>
 </div></section>
@@ -1147,6 +1170,7 @@ document.querySelectorAll('.video[data-id]').forEach(function(box){
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     box.innerHTML = '';
     box.appendChild(f);
+    qHint(box);
   });
   box.appendChild(img);
   box.appendChild(btn);
@@ -1159,6 +1183,19 @@ var lbV=lb.querySelector('.lb-v'),lbT=lb.querySelector('.lb-t');
 function lbClose(){lb.classList.remove('on');document.body.style.overflow='';setTimeout(function(){lbV.innerHTML='';},300);}
 lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('lb-x'))lbClose();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('on'))lbClose();});
+
+/* 화질 안내: 화질 종류별 방문당 1회, 약 7초 */
+var QMAP={"Ql3DPp3wHiY": "2160p", "3vz7UZZKdqM": "2160p", "92s_YotZx1A": "2160p", "BC4OTSl5qMw": "2160p", "np9bCtVzS-o": "2160p", "uCBK1CFyQGU": "2160p", "Sau9RASSPd0": "2160p", "P8k6lF7RvWk": "2160p", "Xjx18VdJ9ik": "2160p", "2S86vE2WQlk": "1080p"};
+var QSEEN={};
+function qHint(box){
+  var q=QMAP[box.dataset.id]; if(!q) return;
+  if(QSEEN[q]) return; QSEEN[q]=1;
+  var h=document.createElement('div'); h.className='qh'; h.setAttribute('role','status');
+  h.innerHTML='깨끗한 화면 <span class="qh-g" aria-hidden="true">⚙</span> → 화질 → '+q;
+  box.appendChild(h);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.add('on');});});
+  setTimeout(function(){h.classList.remove('on');setTimeout(function(){h.remove();},500);},7000);
+}
 document.querySelectorAll('.more .mc .clip-v[data-id]').forEach(function(box){
   box.querySelector('.clip-btn').addEventListener('click',function(e){
     e.stopImmediatePropagation();
@@ -1183,6 +1220,7 @@ document.querySelectorAll('.clip-v[data-id]').forEach(function(box){
     f.allowFullscreen=true;
     f.referrerPolicy='strict-origin-when-cross-origin';
     box.innerHTML='';box.appendChild(f);
+    qHint(box);
   });
 });
 </script>
