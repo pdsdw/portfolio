@@ -309,8 +309,8 @@ h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-0.02em}
 /* 04 아래 촬영 현장·촬영본 영상 (홈 전용) */
 .mov{position:relative;padding:96px 0 0}
 .mov .reel-head{margin-bottom:34px}
-.mov-frame{position:relative;aspect-ratio:32/9;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#1a1917;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 70px rgba(255,196,120,.10)}
-.mov-frame video{display:block;width:100%;height:100%;object-fit:cover}
+.mov-frame{position:relative;aspect-ratio:32/9;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#1a1917;box-shadow:0 18px 36px rgba(0,0,0,.45);isolation:isolate}
+.mov-frame video{display:block;width:100%;height:100%;object-fit:cover;transform:translateZ(0)}
 .slot-sec{padding:72px 0 0}
 .slot{border:1.5px dashed var(--line2);border-radius:6px;padding:52px 33px;text-align:center;color:var(--soft);font-weight:300}
 .slot strong{display:block;font-weight:700;color:var(--tx);font-size:21px;margin-bottom:6px}

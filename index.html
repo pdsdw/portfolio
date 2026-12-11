@@ -199,7 +199,7 @@
   <div class="wrap">
     <div class="reel-head"><span class="kick">촬영 현장 · 촬영본</span><p>왼쪽은 뮤직비디오 촬영 현장의 제 모습, 오른쪽은 실제 촬영본입니다.</p></div>
     <div class="mov-frame">
-      <video muted loop playsinline preload="none" poster="images/squat-making-split.jpg" data-src="images/squat-making-split.mp4" aria-label="SHUT UP &amp; SQUAT 뮤직비디오 촬영 현장과 실제 촬영본을 나란히 보여주는 15초 영상"></video>
+      <video muted loop playsinline preload="auto" poster="images/squat-making-split.jpg" data-src="images/squat-making-split.mp4" aria-label="SHUT UP &amp; SQUAT 뮤직비디오 촬영 현장과 실제 촬영본을 나란히 보여주는 15초 영상"></video>
     </div>
   </div>
 </section>
@@ -272,7 +272,7 @@
   var v=box.querySelector('video'); if(!v) return;
   var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   var loaded=false, vis=false;
-  function load(){ if(loaded) return; loaded=true; v.src=v.getAttribute('data-src'); v.load(); }
+  function load(){ if(loaded) return; loaded=true; v.src=v.getAttribute('data-src'); v.load(); v.addEventListener('canplaythrough',sync); }
   function sync(){
     if(rm) return;
     if(vis && !document.hidden){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
