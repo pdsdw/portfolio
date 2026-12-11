@@ -51,6 +51,15 @@
     anim.onfinish=anim.oncancel=function(){if(fx.parentNode)fx.parentNode.removeChild(fx);};
     /* 박스 빛이 끝나갈 즈음, 바로 아래 안내 문장의 글자가 한 번 번쩍입니다 */
     var nw=el.nextElementSibling, note=nw&&nw.querySelector&&nw.querySelector('.qa-note');
+    /* 안내 문장이 없는 곳(인하우스 첫 Q&A)은 바로 아래 '주최 측이 요청한 건 단 한 가지' 띠가 같은 박자로 번쩍입니다.
+       이 띠는 연한 초록 바탕이라 글자색을 바꾸지 않고, 띠 둘레에 빛이 번집니다. */
+    var rq=!note&&nw&&nw.querySelector&&nw.querySelector('.req-lead');
+    if(rq){
+      var rg=function(a){return a>0?'0 0 30px 8px rgba('+c+','+(a*.8)+'),0 0 10px 2px rgba('+c+','+a+')':'0 0 0 0 rgba('+c+',0)';};
+      rq.animate([[0,0],[.14,1],[.46,.1],[.6,1],[1,0]].map(function(k){
+        return {boxShadow:rg(k[1]),filter:'brightness('+(1+k[1]*.12)+')',offset:k[0]};
+      }),{duration:dur,delay:dur-200,easing:ease,fill:'backwards'});
+    }
     if(note){
       var base=getComputedStyle(note).color;
       var ng=function(a){return glow(a)+(a>.5?',0 0 46px rgba('+c+',.55)':'');};
