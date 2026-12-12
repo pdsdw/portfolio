@@ -587,3 +587,22 @@ body.page-cool{--bg:#0e0f11;--s1:#16181b;--s2:#1e2125;--s3:#272a2f;--line:rgba(2
 .chg-row{grid-template-rows:auto auto auto;row-gap:0}
 .chg-card{grid-row:1 / span 3;display:grid;grid-template-rows:subgrid;row-gap:0}
 }
+
+/* 19. 인쇄·PDF 저장용 (화면에는 영향 없음) — 크롬 인쇄(Ctrl+P)에서 쪽 크기 1280×1810px 세로형, 여백 없음 */
+@page{size:1280px 1810px;margin:0}
+@media print{
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{width:1280px}
+.nav{position:static;backdrop-filter:none}
+.cc-art .stick{position:static}
+.mvlb,.page-inner .lb{display:none!important}
+.foot-up{display:none}
+.chg-card,.fc,.mc,.gate-card,.ord-card,.tl-item,.p2-fig,.p2-fig2,figure,.clip-v,.nextmenu{break-inside:avoid}
+h2,h3,.more-div,.more-lead{break-after:avoid}
+.chg,.why,.gate,.ord,.reel,.tl-sec,.mov,.foot,.ch-sec,.p2-case,.gr-card{break-inside:avoid}
+.reel.js .reel-stage:not(.in) .rcv[data-p="0"]{opacity:1!important;transform:translateX(0) scale(1)!important}
+.reel.js .reel-stage:not(.in) .rcv[data-p="1"]{opacity:1!important;transform:translateX(285px) scale(.58)!important}
+.reel.js .reel-stage:not(.in) .rcv[data-p="-1"]{opacity:1!important;transform:translateX(-285px) scale(.58)!important}
+.reel.js .reel-stage:not(.in) .rcv[data-p="2"]{opacity:1!important;transform:translateX(520px) scale(.44)!important}
+.reel.js .reel-stage:not(.in) .rcv[data-p="-2"]{opacity:1!important;transform:translateX(-520px) scale(.44)!important}
+}
