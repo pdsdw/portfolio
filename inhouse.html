@@ -151,6 +151,15 @@
 .dir-row + .dir-row{margin-top:40px;padding-top:31px;border-top:1px solid var(--line2)}
 .dir-row:last-child{padding-bottom:40px;border-bottom:1px solid var(--line2)}
 .dir-row .clip-v{box-shadow:none}
+/* 디렉팅 3단계 영상: 썸네일이 흰 배경이라 재생 버튼을 텍스트 쪽(우측 하단)으로 */
+.dir-row .clip-play{left:auto;right:12px}
+/* 디렉팅 3단계 영상: 마우스를 올리면 살짝 들리며 흰 그림자(배경이 검정이라 흰색) */
+.dir-row .clip{position:relative;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.dir-row .clip::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px}
+.dir-row .clip .clip-v{transition:box-shadow .35s ease}
+.dir-row .clip:hover{transform:translateY(-8px)}
+.dir-row .clip:hover .clip-v{box-shadow:0 26px 44px -6px rgba(255,255,255,.2),0 8px 18px rgba(255,255,255,.1)}
+@media (prefers-reduced-motion:reduce){.dir-row .clip,.dir-row .clip .clip-v{transition:none}.dir-row .clip:hover{transform:none}}
 .dir-row h4{font-family:"Pretendard",GmarketSans,sans-serif;font-size:28px;font-weight:800;letter-spacing:-0.02em;color:var(--tx)}
 .dir-text p{margin:0;font-size:19px;line-height:1.8;font-weight:500;color:var(--tx2);letter-spacing:-0.19px}
 .dir-text p:last-child{margin-bottom:0}
@@ -485,6 +494,16 @@
 .qh .qh-g{display:inline-block;animation:qhSpin 1.1s ease-in-out 2}
 @keyframes qhSpin{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
 @media (prefers-reduced-motion:reduce){.qh{transition:none}.qh .qh-g{animation:none}}
+
+/* 핀조명 (인하우스 대표 영상 묶음) */
+.pinit{transition:opacity .35s ease}
+.pingrp:has(.pinit:hover) .pinit:not(:hover){opacity:.45}
+/* 핀조명: 테슬라 현장 원본 컷 — 영상에 올리면 영상은 밝게, 옆 사진은 어둡게 */
+.bg2-photo{transition:opacity .35s ease}
+.bg2-stage:has(.clip-v[data-id="-UWVYjn2P8Q"]:hover) .bg2-photo{opacity:.45}
+.clip-v[data-id="-UWVYjn2P8Q"]{transition:border-color .25s ease}
+.clip-v[data-id="-UWVYjn2P8Q"]:hover{border-color:#fff}
+@media (prefers-reduced-motion:reduce){.pinit,.bg2-photo{transition:none}}
 </style>
 <script src="enter.js"></script>
 </head>
@@ -1161,6 +1180,7 @@ document.querySelectorAll('.video[data-id]').forEach(function(box){
   btn.innerHTML = '<span class="vt"></span><span class="play"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M0 0 L22 12 L0 24 Z" fill="#16181d"/></svg></span>';
   btn.querySelector('.vt').textContent = title;
   btn.addEventListener('click', function(){
+    if (LBSET[id]) { openLb(box); return; }
     var w = box.closest('.vw'); if (w) w.classList.add('playing');
     var f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
@@ -1184,8 +1204,20 @@ function lbClose(){lb.classList.remove('on');document.body.style.overflow='';set
 lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('lb-x'))lbClose();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('on'))lbClose();});
 
+/* 암전 상영: 클릭하면 주변이 어두워지고 가운데에서 크게 재생(해당 영상만) */
+var LBSET={"Ql3DPp3wHiY":1,"3vz7UZZKdqM":1,"-UWVYjn2P8Q":1,"92s_YotZx1A":1,"BC4OTSl5qMw":1,"np9bCtVzS-o":1,"uCBK1CFyQGU":1,"Sau9RASSPd0":1,"P8k6lF7RvWk":1,"Xjx18VdJ9ik":1,"0NS8_AGXd-Q":1,"EFPkevHAR9E":1,"LGlN-HmqHNc":1,"n-Z5yLlzEns":1,"1zEXyU7uzno":1,"NjLN0b86TgI":1,"Pvjhl2kRwCI":1,"PjcmirrwJzY":1,"t_J-6wla-bs":1,"cEc1iv6bw90":1,"KYStxZ23uws":1};
+function openLb(box){
+  var f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/'+box.dataset.id+'?autoplay=1&rel=0';
+  f.title=box.dataset.title;
+  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen=true;
+  f.referrerPolicy='strict-origin-when-cross-origin';
+  lbV.innerHTML='';lbV.appendChild(f);qHint(box,lbV);lbT.textContent=box.dataset.title;
+  lb.classList.add('on');document.body.style.overflow='hidden';
+}
 /* 화질 안내: 화질 종류별 방문당 1회, 약 7초 */
-var QMAP={"Ql3DPp3wHiY": "2160p", "3vz7UZZKdqM": "2160p", "92s_YotZx1A": "2160p", "BC4OTSl5qMw": "2160p", "np9bCtVzS-o": "2160p", "uCBK1CFyQGU": "2160p", "Sau9RASSPd0": "2160p", "P8k6lF7RvWk": "2160p", "Xjx18VdJ9ik": "2160p", "2S86vE2WQlk": "1080p","0NS8_AGXd-Q":"2160p","EFPkevHAR9E":"2160p","LGlN-HmqHNc":"2160p","n-Z5yLlzEns":"2160p","1zEXyU7uzno":"2160p","NjLN0b86TgI":"2160p","qPJgWPoTVSo":"2160p","zT9osnxR3to":"2160p","vWKqN0nNkmA":"2160p","3G2fJkWD_0I":"2160p","SNeCHewvIfo":"1080p","K6xRvNQKVXA":"1080p","KlPtkmSF92I":"1080p","h7r6inTRC6U":"1080p","d7ucNmw0rAY":"1080p"};
+var QMAP={"Ql3DPp3wHiY": "2160p", "3vz7UZZKdqM": "2160p", "92s_YotZx1A": "2160p", "BC4OTSl5qMw": "2160p", "np9bCtVzS-o": "2160p", "uCBK1CFyQGU": "2160p", "Sau9RASSPd0": "2160p", "P8k6lF7RvWk": "2160p", "Xjx18VdJ9ik": "2160p", "2S86vE2WQlk": "1080p", "0NS8_AGXd-Q": "2160p", "EFPkevHAR9E": "2160p", "LGlN-HmqHNc": "2160p", "n-Z5yLlzEns": "2160p", "1zEXyU7uzno": "2160p", "NjLN0b86TgI": "2160p", "qPJgWPoTVSo": "2160p", "zT9osnxR3to": "2160p", "vWKqN0nNkmA": "2160p", "3G2fJkWD_0I": "2160p", "SNeCHewvIfo": "1080p", "K6xRvNQKVXA": "1080p", "KlPtkmSF92I": "1080p", "h7r6inTRC6U": "1080p", "d7ucNmw0rAY": "1080p", "-UWVYjn2P8Q": "2160p", "Pvjhl2kRwCI": "2160p", "PjcmirrwJzY": "2160p", "t_J-6wla-bs": "2160p", "cEc1iv6bw90": "2160p", "KYStxZ23uws": "2160p", "wFb4mA0pjuk": "2160p", "QfU0l6Zp3Yo": "2160p", "pV4_HUgZmsk": "2160p", "nP7te2vKKQ0": "2160p", "hyJsbcV9jo0": "2160p", "agbG0_QNBSo": "2160p", "srUGckANNCY": "2160p", "JuZqJ9L9U2k": "2160p", "CkE296n6_hQ": "2160p", "h9V8BUUx6V0": "2160p", "ff0qLx0eqaY": "2160p", "FrljIEfuVdM": "2160p", "SrP9HnuQyMc": "2160p", "awTCKR2VuEE": "2160p", "QRyyTL3UgTM": "2160p", "zGlL6cav-jU": "2160p", "LpLo_VLBm6E": "2160p", "Ir3Qq65aJNY": "2160p", "bKEs88z21eM": "2160p", "OzqWvbOO4NU": "1440p", "xLrtw9WSxIA": "1440p", "cNBQ3kudFv4": "1440p", "ta25mycw86E": "2160p"};
 var QSEEN={};
 function qHint(box,host){
   var q=QMAP[box.dataset.id]; if(!q) return;
@@ -1213,6 +1245,7 @@ document.querySelectorAll('.clip-v[data-id]').forEach(function(box){
   if(box.closest('.more .mc'))return;
   var b=box.querySelector('.clip-btn');
   b.addEventListener('click',function(){
+    if(LBSET[box.dataset.id]){ openLb(box); return; }
     var f=document.createElement('iframe');
     f.src='https://www.youtube-nocookie.com/embed/'+box.dataset.id+'?autoplay=1&rel=0';
     f.title=box.dataset.title;
@@ -1223,6 +1256,20 @@ document.querySelectorAll('.clip-v[data-id]').forEach(function(box){
     qHint(box);
   });
 });
+/* 핀조명: 마우스를 올린 영상만 밝게, 같은 묶음의 나머지는 어둡게 */
+(function(){
+  var vw=['92s_YotZx1A','BC4OTSl5qMw','np9bCtVzS-o','uCBK1CFyQGU','Sau9RASSPd0','P8k6lF7RvWk','Xjx18VdJ9ik','0NS8_AGXd-Q','EFPkevHAR9E','LGlN-HmqHNc','n-Z5yLlzEns','1zEXyU7uzno','NjLN0b86TgI'];
+  vw.forEach(function(id){
+    var b=document.querySelector('.video[data-id="'+id+'"]'); if(!b) return;
+    var it=b.closest('.vw'), g=b.closest('.mv-top'); if(!it||!g) return;
+    it.classList.add('pinit'); g.classList.add('pingrp');
+  });
+  ['Pvjhl2kRwCI','PjcmirrwJzY'].forEach(function(id){
+    var b=document.querySelector('.clip-v[data-id="'+id+'"]'); if(!b) return;
+    var it=b.closest('figure.clip'), g=b.closest('.clips'); if(!it||!g) return;
+    it.classList.add('pinit'); g.classList.add('pingrp');
+  });
+})();
 </script>
 <script>
 (function(){
