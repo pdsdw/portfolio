@@ -311,6 +311,7 @@ h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-0.02em}
 .tl-org{font-size:16px;color:var(--dim)}
 .tl-card h3{font-size:26px;line-height:1.4;color:var(--yellow);margin:0}
 .tl-sub{margin:4px 0 0;font-size:17px;color:var(--soft)}
+.tl-sub.tl-sub-w{color:var(--tx)}
 .tl-qtext{margin:12px 0 0;font-size:18px;color:var(--tx2)}
 .tl-clue{margin:20px 0 0;padding:4px 0 4px 18px;background:transparent;border-left:2px solid var(--line2);border-radius:0;list-style:none;display:grid;gap:6px}
 .tl-clue li{font-size:18px;color:var(--tx2);padding-left:16px;position:relative}
