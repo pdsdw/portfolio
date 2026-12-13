@@ -18,7 +18,7 @@
     }
     if(!id||id==='top') return 0;
     var el=document.getElementById(id); if(!el) return 0;
-    if(id==='chan-intro'){ /* 채널 배경: 위의 '잠깐, 여기는 꼭 읽어 주세요' 띠는 지나치고, '채널 배경' 태그가 메뉴 바로 아래에 오게 도착 */
+    if(id==='chan-intro'||id==='company-channel'){ /* 채널 배경·채널 전체 설계(같은 연출): 위의 '잠깐, 여기는 꼭 읽어 주세요' 띠는 지나치고, '채널 배경' 태그가 메뉴 바로 아래에 오게 도착 */
       var tg=el.querySelector('.chan-tag');
       if(tg) return Math.max(0,Math.min(maxY(),tg.getBoundingClientRect().top+window.pageYOffset-100));
     }
@@ -38,7 +38,7 @@
     var el=(id&&id!=='top')?document.getElementById(id):document.querySelector('.hook'); /* 맨 위 도착(프로덕션)은 첫 Q&A 박스 */
     /* 인하우스 채널 배경(#chan-intro)은 흰 바탕 구간: 구간 안의 Q&A 띠가 파란 빛으로 번쩍이고, 끝나면 '채널 배경' 태그 테두리에 선이 한 바퀴 */
     var sec=null, light=false;
-    if(id==='chan-intro'&&el&&el.querySelector&&el.querySelector('.hook')){sec=el; el=el.querySelector('.hook'); light=true;}
+    if((id==='chan-intro'||id==='company-channel')&&el&&el.querySelector&&el.querySelector('.hook')){sec=el; el=el.querySelector('.hook'); light=true;}
     var qa=el&&el.querySelector&&el.querySelector('.qa');
     if(!qa||!qa.animate){ if(sec) traceTag(sec); return; }
     var c=light?'63,115,232':'255,255,255', dur=2000, ease='cubic-bezier(.2,.7,.2,1)';
@@ -145,7 +145,7 @@
       if(!running) return;
       if(t0===null) t0=ts;
       var p=Math.min(1,(ts-t0)/dur), target=pos(to);
-      if(p>.8&&!fpd){fpd=true;if(to!=='chan-intro')focusPull(to);} /* 도착 직전부터 초점 당기기 시작 (채널 배경은 Q&A 빛 → 태그 선 순서로 대체) */
+      if(p>.8&&!fpd){fpd=true;if(to!=='chan-intro'&&to!=='company-channel')focusPull(to);} /* 도착 직전부터 초점 당기기 시작 (채널 배경은 Q&A 빛 → 태그 선 순서로 대체) */
       window.scrollTo(0,startY+(target-startY)*ease(p));
       if(p<1){raf=requestAnimationFrame(step);return;}
       window.scrollTo(0,target); running=false; de.style.scrollBehavior='';
