@@ -607,3 +607,10 @@ h2,h3,.more-div,.more-lead{break-after:avoid}
 .reel.js .reel-stage:not(.in) .rcv[data-p="2"]{opacity:1!important;transform:translateX(520px) scale(.44)!important}
 .reel.js .reel-stage:not(.in) .rcv[data-p="-2"]{opacity:1!important;transform:translateX(-520px) scale(.44)!important}
 }
+
+/* 19. 폰·태블릿 안내 (2026-12-13) — viewport를 width=1280으로 고정해 PC 화면을 그대로 줄여 보여주고, 터치 기기에서만 하단 안내를 약 10초 띄웠다가 사라지게 함.
+   PC(마우스) 화면에는 나타나지 않음. 글자는 화면 축소를 감안해 크게 잡음. 탭을 막지 않도록 pointer-events:none */
+@media (hover:none) and (pointer:coarse){
+  html::after{content:"PC용 포트폴리오라 화면이 작게 보입니다.\A확대해서 보시거나, PC에서 열어 주세요.";white-space:pre-line;position:fixed;left:0;right:0;bottom:0;z-index:99999;padding:30px 40px 34px;text-align:center;background:#ffe58a;color:#16181d;font-family:'Pretendard',sans-serif;font-size:44px;font-weight:700;line-height:1.4;letter-spacing:-.02em;pointer-events:none;animation:mnote 10s forwards}
+  @keyframes mnote{0%,90%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+}
