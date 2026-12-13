@@ -258,6 +258,8 @@ a.part:not(.on):hover strong{color:var(--tx)}
 .gr-ul li + li{margin-top:8px}
 .gr-ul li::before{content:"";position:absolute;left:0;top:.78em;width:5px;height:5px;border-radius:50%;background:var(--soft)}
 .gr-old{margin:auto 0 0;padding-top:18px;font-size:14px;line-height:1.5;color:var(--dim-txt,var(--dim))}
+.gr-name .gr-name-old{margin-left:14px;font-size:14px;font-weight:500;letter-spacing:-0.19px;line-height:1.5;color:var(--dim-txt,var(--dim))}
+.gr-old.gr-why{font-size:15px;color:var(--soft)}
 .gr-sum{margin:22px 0 0;padding:20px 28px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:0;text-align:center;font-size:19px;line-height:1.6;color:var(--tx2)}
 .gr-sum b{font-size:26px;font-weight:700;color:var(--yellow);letter-spacing:-0.03em;margin-left:6px}
 .gr-note{margin:14px 0 0;font-size:14px;line-height:1.5;color:var(--dim-txt,var(--dim))}
@@ -267,6 +269,9 @@ a.part:not(.on):hover strong{color:var(--tx)}
 .close-q p{margin:0;font-size:21px;line-height:1.9;color:var(--tx2);text-wrap:balance}
 .close-q p + p{margin-top:18px}
 .close-q p.fin{margin-top:26px;font-weight:500;color:#fff}
+.close-q .cq-btn{margin-top:22px}
+.close-q .cq-btn .hk-link{margin-top:0}
+.close-q .cq-btn + p.fin{margin-top:38px}
 
 .mock-note{margin:60px auto 40px;max-width:1200px;padding:0 25px;color:var(--dim);font-size:14px}
 
@@ -464,7 +469,7 @@ a.part:not(.on):hover .part-no{border-color:#fff;color:#fff}
 </section>
 
 <section class="wrap ch-sec" id="c2">
-  <div class="hkw hkw-band hkw-haslink"><i class="orn" aria-hidden="true">“</i><p class="hk"><mark>뼈대부터 세워 기획한 채널</mark>이 구독자 증가로 이어지면서,<br>회사에 전환점이 찾아왔습니다.</p><a class="hk-link" href="inhouse.html?from=bottom#company-channel">채널 기획 다시 보기 <span aria-hidden="true">→</span></a></div>
+  <div class="hkw hkw-band hkw-haslink"><i class="orn" aria-hidden="true">“</i><p class="hk"><mark>뼈대부터 세워 기획한 채널</mark>이 구독자 증가로 이어지면서,<br>회사에 전환점이 찾아왔습니다.</p><a class="hk-link" href="inhouse.html?from=store-end#chan-intro">채널 기획 다시 보기 <span aria-hidden="true">→</span></a></div>
   <div class="ch">
     <div class="ch-text">
       <div class="ch-no"><span>내방 미팅으로의 전환</span></div>
@@ -498,10 +503,10 @@ a.part:not(.on):hover .part-no{border-color:#fff;color:#fff}
   <div class="hkw hkw-band"><i class="orn" aria-hidden="true">“</i><p class="hk">미팅 방식이 바뀌자, 미팅만 달라진 것이 아니었습니다.<br>회사의 여러 부분이 함께 변하기 시작했습니다.</p><i class="ln" aria-hidden="true"></i></div>
   <div class="ch">
     <div class="ch-text">
-      <div class="ch-no"><span>미팅·계약·해약의 변화</span></div>
+      <div class="ch-no"><span>미팅·계약의 변화</span></div>
       <h3>새던 구간이 사라지자, 미팅은 늘고 <mark>계약은 쉬워졌습니다.</mark></h3>
       <p>고객이 이미 채널로 회사를 봐 온 상태로 찾아오자, 미팅은 더 이상 ‘믿을 수 있는 회사인가’를 증명하는 자리가 아니게 되었습니다. 고객 대부분은 계약을 마음먹고 찾아와, 마지막으로 회사와 직원들을 직접 만나 보는 자리가 되었습니다.</p>
-      <p>더불어 영업사원의 이동 시간이 사라져 같은 시간에 더 많은 미팅을 잡을 수 있게 되었고, 타사와의 비딩도 크게 줄었고, 광고비는 점차 내려갔습니다. 그 결과 미팅 건수와 계약률이 함께 올랐고, 직원들의 업무 피로도도 낮아졌습니다.</p>
+      <p>더불어 영업사원의 이동 시간이 사라져 같은 시간에 더 많은 미팅을 잡을 수 있게 되었고, 타사와의 비딩도 크게 줄었으며 광고비는 점차 내려갔습니다. 그 결과 미팅 건수와 계약률이 함께 올랐고, 직원들의 업무 피로도도 낮아졌습니다.</p>
     </div>
     <div class="flow">
       <div class="flow-cap"><span>내방 미팅 전환 후 달라진 구간</span><i class="navy">새던 구간이 줄거나 사라짐</i></div>
@@ -521,6 +526,7 @@ a.part:not(.on):hover .part-no{border-color:#fff;color:#fff}
   </div>
   <div class="ch ch-b">
     <div class="ch-text">
+      <div class="ch-no"><span>해약률의 변화</span></div>
       <h4 class="sub-h">1년 이내에 해약하는 고객이<br><span class="nb">10명&nbsp;중&nbsp;7명에서 <mark>2~3명으로</mark></span><br>줄었습니다.</h4>
       <p>소상공인 마케팅 대행은 해약률이 원래 꽤 높은 업종입니다. <span class="nb">해약은</span> 매장 사장님 한 분의 결정으로 끝나고, 이유도 다양하기 때문입니다. 마케팅 효과가 나타나기까지의 기간 동안 확신이 서지 않아 해약하기도 하고, 장사가 잘되어 더 필요 없다고 느끼기도 하며, 건강 악화 같은 개인 사정으로 폐업하게 되어 해약으로 이어지기도 합니다.</p>
     </div>
@@ -602,18 +608,18 @@ a.part:not(.on):hover .part-no{border-color:#fff;color:#fff}
     <div class="gr-cards">
       <article class="gr-card">
         <span class="gr-tag t1">문의·계약 전환형</span>
-        <h3 class="gr-name">자립마케팅<small>회사 채널</small></h3>
+        <h3 class="gr-name">자립마케팅<span class="gr-name-old">운영 당시 채널명: 네이버 1등 만들기</span><small>회사 채널</small></h3>
         <div class="gr-num">
           <div class="bf"><span>입사 전</span><p>5년간 구독자<br>1,000명&nbsp;미만</p></div>
           <i aria-hidden="true">→</i>
           <div class="af"><span>퇴사 직전</span><p>24,000명</p></div>
         </div>
         <ul class="gr-ul">
-          <li>같은 채널에서 콘셉트를 바꿔 다시 시작했습니다.</li>
-          <li>주제를 좁고 날카롭게 잡아, 꼭 필요한 사람이 찾아오는 채널이 되었습니다.</li>
+          <li>기존 채널을 구조부터 다시 설계했습니다.</li>
+          <li>콘텐츠 주제를 좁고 날카롭게 잡아, 꼭 필요한 사람이 찾아오는 채널이 되었습니다.</li>
           <li>댓글 수보다 문의가 계약으로 이어지도록 설계한 영업 특화 채널입니다.</li>
         </ul>
-        <p class="gr-old">운영 당시 채널명: 네이버 1등 만들기</p>
+        <p class="gr-old gr-why">영업용 채널은 구독자 수보다, 필요한 고객이 찾아오는지가 기준이었습니다.</p>
       </article>
       <article class="gr-card">
         <span class="gr-tag t2">팬덤·충성도형</span>
@@ -624,14 +630,14 @@ a.part:not(.on):hover .part-no{border-color:#fff;color:#fff}
           <div class="af"><span>퇴사 직전</span><p>32,600명</p></div>
         </div>
         <ul class="gr-ul">
-          <li>제가 처음 개설해 영상팀과 함께 키운 채널입니다.</li>
+          <li>입사 후 제가 처음 개설해 대표님과 함께 키운 채널입니다.</li>
           <li>영상 한 편당 댓글이 보통 100~300개 달릴 만큼 팬덤과 충성도가 높습니다.</li>
-          <li>수익이 아니라 대표님의 브랜딩과 신뢰를 쌓는 것이 목적인 채널입니다.</li>
+          <li>수익이 아닌 대표님의 브랜딩과 신뢰가 목적이지만, 장기적으로는 비즈니스에도 활용할 수 있는 채널입니다.</li>
         </ul>
       </article>
     </div>
     <p class="gr-sum">두 채널을 함께 운영해, 구독자 합계 <b>56,600명</b>을 만들었습니다.</p>
-    <p class="gr-note">※ 구독자 수는 모두 퇴사 직전 기준이며, 자립마케팅 재직 기간은 약&nbsp;3년입니다.</p>
+    <p class="gr-note">※ 구독자 수는 모두 퇴사 직전 기준이며, 자립마케팅 재직 기간은 3년&nbsp;3개월입니다.</p>
   </div>
 </section>
 
@@ -639,6 +645,8 @@ a.part:not(.on):hover .part-no{border-color:#fff;color:#fff}
   <div class="hkw hkw-band"><i class="orn" aria-hidden="true">“</i><p class="hk">이 결과는 한 사람의 힘만으로 만들어진 것은 아닙니다.<br>방향은 제가 잡았지만, 영상은 직원들이 채웠습니다.</p><i class="ln" aria-hidden="true"></i></div>
   <div class="close-q">
     <p>직원들은 영상마다 담당&nbsp;부서의 전문성과 살아&nbsp;있는 경험담을 준비해 영상에 직접 참여했습니다.<br>방향이 맞아도 따라 주는 직원들이 없었다면 성과는 나오지 않았을 것입니다.</p>
+    <p>직원들이 따라올 수 있는 구조를 설계하는 일이 그래서 중요했습니다. 그 설계는 아래에서 확인하실 수 있습니다.</p>
+    <div class="cq-btn"><a class="hk-link" href="inhouse.html?from=store-end#chan-intro">채널 기획 다시 보기 <span aria-hidden="true">→</span></a></div>
     <p class="fin"><mark>다만 이 결과는 마케팅이라는 한 업종, 한 회사 안에서 나온 것입니다. 그렇다면...</mark></p>
   </div>
 </section>
