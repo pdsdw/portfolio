@@ -391,6 +391,16 @@ a.part:not(.on) .part-st{display:inline-flex;align-items:center;gap:6px;color:#1
 a.part:not(.on):hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.05)}
 a.part:not(.on):hover .part-st,a.part:not(.on):focus-visible .part-st{box-shadow:0 0 0 1px rgba(255,255,255,.4),0 0 14px 3px rgba(255,255,255,.35)}
 a.part:not(.on):hover .part-no{border-color:#fff;color:#fff}
+
+/* ----- 마치며 입구 배너 (2026-12-15): 푸터 아래 줄 왼쪽 끝, 연락처 카드 한 칸 폭 ----- */
+.foot-bar.has-cl{justify-content:space-between}
+.cl-go{box-sizing:border-box;width:calc((100% - 60px)/4);display:flex;align-items:center;justify-content:space-between;gap:8px;height:56px;padding:0 7px 0 14px;border-radius:14px;background:var(--yellow);color:#16181d;text-decoration:none;font-size:15px;line-height:1;font-weight:500;letter-spacing:-.01em;white-space:nowrap;transition:transform .28s ease,background .2s}
+.cl-go:hover,.cl-go:focus-visible{background:var(--yellow2);transform:translateY(-4px);color:#16181d;outline:none}
+.cl-go-t{display:contents}
+.cl-go-t>span{padding-top:3px} /* G마켓 산스는 글자가 위로 떠 보여서 살짝 내림 */
+.cl-go svg{width:18px;height:18px;flex:none}
+.cl-go-ar{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#16181d;color:var(--yellow)}
+.cl-go-ar svg{width:16px;height:16px}
 </style>
 <script src="enter.js"></script>
 <script src="analytics.js"></script>
@@ -870,7 +880,8 @@ a.part:not(.on):hover .part-no{border-color:#fff;color:#fff}
         <span class="fc-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="12" height="12" rx="2"/><path d="M5 17a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2"/></svg><span class="fc-ct">번호 복사</span></span>
       </button>
     </div>
-    <div class="foot-bar">
+    <div class="foot-bar has-cl">
+      <a class="cl-go" href="closing.html"><span class="cl-go-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0 -8.49 -8.49L5 10.5V19h8.5z"/><path d="M16 8L2 22"/><path d="M17.5 15H9"/></svg><span>포트폴리오를 끝까지 보신 분께</span></span><span class="cl-go-ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6l-6 6"/></svg></span></a>
       <a class="foot-up" href="#" aria-label="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M18 11l-6 -6"/><path d="M6 11l6 -6"/></svg></a>
     </div>
   </div>

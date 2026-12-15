@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>마치며 | 신동욱 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ===== closing.html 전용 (마치며) — 색은 style.css 변수만 사용 ===== */
+html{overflow-x:clip}
+.cl{position:relative;overflow:clip;padding:110px 0 0}
+.cl-gl{position:absolute;display:block;transform:translate(-50%,-50%);background:radial-gradient(ellipse 50% 50% at 50% 50%,var(--c),transparent 70%);pointer-events:none;z-index:0}
+.cl-in{position:relative;z-index:1;width:760px;margin:0 auto}
+.cl-tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border:1px dashed var(--line2);border-radius:4px;font-size:13px;color:var(--dim);line-height:1}
+.cl-in h1{margin:22px 0 0;padding-top:26px;border-top:2px solid var(--tx);font-size:40px;line-height:1.35;font-weight:700;letter-spacing:-.03em;color:#fff}
+.cl-sub{margin:14px 0 0;font-size:22px;line-height:1.6;font-weight:500;color:var(--tx)}
+.cl-body{margin-top:72px}
+.cl-body p{margin:0 0 30px;font-size:19px;line-height:1.8;color:var(--tx2);text-align:justify;word-break:break-all;text-wrap:wrap}
+.cl-body .nb{white-space:nowrap}
+.cl-img{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:10px 0 40px}
+.cl-img img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.cl-img img{cursor:zoom-in;transition:opacity .35s ease,transform .35s ease,border-color .35s ease}
+.cl-img img:hover,.cl-img img:focus-visible{border-color:var(--line2);outline:none}
+/* 사진에 마우스를 올리면 그 사진만 밝게 두고 나머지를 어둡게 (핀 조명 효과) */
+.cl-in h1,.cl-sub,.cl-tag,.cl-body p,.cl .foot,.cl .cl-img img{transition:opacity .35s ease}
+.cl:has(.cl-img img:hover) .cl-tag,.cl:has(.cl-img img:hover) h1,.cl:has(.cl-img img:hover) .cl-sub,.cl:has(.cl-img img:hover) .cl-body p,.cl:has(.cl-img img:hover) .foot{opacity:.22}
+.cl:has(.cl-img img:hover) .cl-img img:not(:hover){opacity:.22}
+/* 사진을 누르면 화면이 어두워지며 큰 사진이 뜸 */
+.cl-lb{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(5,5,6,.92);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s;cursor:zoom-out}
+.cl-lb.on{opacity:1;visibility:visible}
+.cl-lb img{max-width:92vw;max-height:90vh;width:auto;height:auto;box-shadow:0 20px 80px rgba(0,0,0,.6)}
+.cl-lb-x{position:absolute;top:22px;right:28px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.cl-lb-x:hover,.cl-lb-x:focus-visible{background:rgba(255,255,255,.24);outline:none}
+.cl-lb-n{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:14px;color:var(--soft)}
+.cl .foot{position:relative;z-index:1}
+</style>
+<script src="analytics.js"></script>
+</head>
+<body class="page-inner page-cool">
+
+<nav class="nav" aria-label="주요 메뉴">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img class="brand-logo" src="images/logo.svg" alt="신동욱 포트폴리오" width="297" height="35"></a>
+    <ul class="menu">
+      <li><a href="index.html">홈</a></li>
+      <li><a href="production.html">프로덕션 영상</a></li>
+      <li><a href="inhouse.html">기업 유튜브</a></li>
+      <li><a href="planning.html">성과와 가능성</a></li>
+    </ul>
+    <a class="nav-ct" href="#contact">연락처</a>
+  </div>
+</nav>
+
+<main class="cl" id="top">
+    <i class="cl-gl" aria-hidden="true" style="left:50%;top:3%;width:1300px;height:700px;--c:var(--glow1);opacity:1"></i>
+    <i class="cl-gl" aria-hidden="true" style="left:18%;top:25%;width:1100px;height:800px;--c:var(--glow1);opacity:0.7"></i>
+    <i class="cl-gl" aria-hidden="true" style="left:82%;top:52%;width:1200px;height:800px;--c:var(--glow1);opacity:0.75"></i>
+    <i class="cl-gl" aria-hidden="true" style="left:24%;top:76%;width:1000px;height:700px;--c:var(--glow1);opacity:0.6"></i>
+    <i class="cl-gl" aria-hidden="true" style="left:50%;top:98%;width:1400px;height:600px;--c:var(--glow1);opacity:0.9"></i>
+    <i class="cl-gl" aria-hidden="true" style="left:78%;top:5%;width:520px;height:340px;--c:var(--glow1);opacity:1"></i>
+    <i class="cl-gl" aria-hidden="true" style="left:30%;top:32%;width:520px;height:340px;--c:var(--glow1);opacity:0.9"></i>
+    <i class="cl-gl" aria-hidden="true" style="left:70%;top:32%;width:520px;height:340px;--c:var(--glow2);opacity:1.3"></i>
+    <i class="cl-gl" aria-hidden="true" style="left:12%;top:13%;width:420px;height:300px;--c:var(--glow2);opacity:1.3"></i>
+    <i class="cl-gl" aria-hidden="true" style="left:88%;top:40%;width:460px;height:320px;--c:var(--glow1);opacity:0.75"></i>
+    <i class="cl-gl" aria-hidden="true" style="left:10%;top:64%;width:440px;height:300px;--c:var(--glow2);opacity:1.1"></i>
+  <div class="cl-in">
+    <span class="cl-tag">마치며</span>
+    <h1>포트폴리오를 끝까지 봐 주셔서 감사합니다.</h1>
+    <p class="cl-sub">일과 관련된 제 이야기를 조금 드리려 합니다.</p>
+    <div class="cl-body">
+      <p>취미를 업으로 바꿀지 고심한 시간은 2년이었습니다. 카메라를 취미로 든 지 <span class="nb">10년째</span>였지만 <span class="nb">대학</span> 전공도 직업도 영상과는 거리가 멀었고, 당시에는 비전공자가 영상을 업으로 삼는 길도 쉽지 않았습니다. 그러다 유튜브가 공중파 못지않은 힘을 가졌다고 느껴지는 시점이 왔습니다. 지금처럼 많은 사람이 유튜브를 하던 때는 아니었지만 가능성은 분명히 보였고, 그때부터는 전공과 경력이라는 정해진 코스를 밟지 않아도 되겠다는 확신이 들었습니다. 그 확신은 안정적인 <span class="nb">직장을</span> 두고 프로덕션에서 보조부터 시작할 수 있는 힘이 되었습니다. 취미로 쌓은 10년의 시간이 바탕이 되었는지, 얼마 되지 않아 제작부 팀장까지 올라갔고, 그렇게 촬영 감독으로 <span class="nb">6년</span>을 <span class="nb">일하게</span> 되었습니다.</p>
+      <p><span class="nb">6년</span> 동안 현장에서 여러 기획을 영상으로 옮기며 촬영과 함께 프로그램을 기획하는 일에 마음이 갔습니다. 하지만 프로덕션의 일은 이미 정해진 시놉시스나 시나리오를 영상으로 구현하는 것이라 기획에 참여할 기회가 많지는 않았습니다. 정해진 기획을 고치거나 무산된 기획을 대신할 부분을 짜다가 제 안이 선택되어 책임져 본 적은 있었지만, 그 정도가 대부분이었습니다. <span class="nb">그러나</span> 뼈대부터 직접 세워 영상으로 만드는 일은, 영상을 하는 사람이라면 누구나 욕심낼 일일 <span class="nb">겁니다.</span> 그래서 부분적으로라도 기획이 필요한 상황이 생기면 먼저 나서곤 했습니다.</p>
+      <p>그러던 중 ODG라는 채널을 보고 많은 생각이 들었습니다. 초창기부터 구독해 온 ODG는, <span class="nb">연출과</span> 촬영을 정석으로 아는 사람이 기획을 이끌면 어디까지 성장할 수 있는지 보여 준 <span class="nb">채널이었습니다.</span></p>
+      <div class="cl-img">
+        <img src="images/END_01.png" alt="유퀴즈 110화 방송 화면 1" loading="lazy" tabindex="0" role="button">
+        <img src="images/END_02.png" alt="유퀴즈 110화 방송 화면 2" loading="lazy" tabindex="0" role="button">
+      </div>
+      <p>업계 감독들 사이에서 오간 이야기였지만, 윤성원 감독은 의류 브랜드의 제작 지원을 받아 채널을 시작했고, 채널이 자리 잡는 1년 동안은 의류 광고를 넣지 않고 기획에도 개입하지 않는 조건으로 계약했다고 합니다. 그래서 더욱 관심을 갖고 몇 년간 지켜봤습니다. 채널은 예상보다 <span class="nb">빠르게</span> 성장했고, 1년이 지나는 시점부터 ODG 로고가 새겨진 의류 판매가 시작되었습니다. 그 <span class="nb">성장이</span> 사업적 성공으로까지 이어지는 과정을 보며, 기업 유튜브 채널은 대중적인 주제로 먼저 <span class="nb">키운</span> 뒤 판매로 이어 가는 순서가 판매에도, 장기적인 영향력에도 더 효과적이라는 것을 <span class="nb">배웠습니다.</span> 그 뒤로 기획을 진심으로 해 보고 싶어졌고, <span class="nb">2020년</span>에 인하우스 PD로 옮기며 기획을 병행하는 쪽으로 방향을 잡았습니다.</p>
+      <p>그렇게 자립마케팅에 입사하여 기획을 직접 맡을 수 있게 되었고, 입사 초기에 ODG 채널의 <span class="nb">성장을</span> 보며 느낀 점들을 대표님과 진지하게 이야기 나눈 적이 있습니다. 회사 채널을 처음부터 <span class="nb">홍보</span> 목적으로 운영하면 시청자는 영상 초반 몇 초 만에 광고 채널임을 알아채기 때문에, 먼저 <span class="nb">대중성</span> 있는 주제로 사람을 모은 뒤 상품을 얹는 순서가 효과가 크다고 설명드렸습니다. 대표님은 그 방향이 원래 하고 싶던 개인 브랜딩 채널과 맞는다며 그쪽에서 진행하자고 하셨고, 회사 <span class="nb">채널은</span> 기존 방식을 유지하는 절충으로 두 채널이 함께 시작하게 되었습니다. 그 이후의 과정과 결과는 포트폴리오의 「기업 유튜브」와 「성과와 가능성」 페이지에서 보신 그대로입니다. 저는 근거를 갖춘 제안을 드리되 최종 선택은 회사의 몫으로 존중합니다. 다만 어떤 선택을 하든, 채널의 <span class="nb">성장이</span> 더딘 시기를 버텨 낼 동력이 있는지 점검하는 것은 꼭 필요하다고 생각합니다.</p>
+      <p>그리고 기획을 맡게 되었다고 해서 촬영을 놓은 것은 아닙니다. 자립마케팅에서 개인 브랜딩 <span class="nb">채널은</span> 대표님과 기획을 함께하고, 촬영과 편집은 직접 맡았습니다. 촬영과 편집을 알기에 <span class="nb">현장에서</span> 구현할 수 있는 기획을 하고, 기획을 알기에 의도가 가장 잘 전달되는 촬영과 편집을 하는 것. 그것이 제가 추구하는 지향점이며, 앞으로도 그렇게 일하고 싶습니다.</p>
+      <p>다만 기획만큼은 감이 아니라 근거로 다루고 싶었습니다. 유튜브 알고리즘과 데이터로 기획을 진단하는 힘을 체계적으로 배우고 싶어 강의를 여러 곳에서 둘러보았지만, 대부분 이미 알고 <span class="nb">있던</span> 선과 큰 차이가 없었고 판매가 주된 목적으로 보이는 곳도 적지 않았습니다.</p>
+      <p>그러던 중 만난 비즈니스 PT에서의 <span class="nb">1년 2개월</span>은 저에게 더없이 가치 있는 시간이었습니다. <span class="nb">채널</span> 설계와 영상별 주제 선정, 콘텐츠 퍼널 설계, 영상별 데이터 분석과 그에 따른 해법 제시, <span class="nb">시청자의</span> 심리를 꿰뚫는 썸네일의 기술, 상품과 서비스 판매까지 이어지는 구조 설계, 완성된 퍼널을 실시간으로 진단하는 애널리틱스 적용, 판매량에 따른 다음 목표 재설계와 퍼널 병목별 <span class="nb">진단까지</span>, 배움은 하나로 끝나지 않고 끝없이 갈래를 치며 이어졌습니다. 그 모든 것이 감이 아닌 <span class="nb">정확한</span> 체계 위에 있었고, 이 체계가 있기에 누구에게든 설명할 수 있는 근간이 되었습니다.</p>
+      <p>배움에서 멈추지도 않았습니다. <span class="nb">1년 2개월</span> 동안 특징도 목적도 다른 약 <span class="nb">80~90개</span> 채널을 1:1로 코칭하며 실전 사례에 직접 적용해 볼 수 있었던 것도 값진 경험이었습니다. 브랜딩을 하고 싶은 사람, 상품이나 서비스를 팔고 싶은 사람, 고객을 모으고 싶은 사람까지 원하는 방향은 모두 달랐지만, 유튜브를 도구로 삼는 원리는 결국 하나로 모인다는 것을 더 확실하게 체감했습니다. <span class="nb">체계와</span> 실전을 함께 갖췄다는 점은 앞으로의 채널 설계와 기획에서 분명한 힘이 되리라 <span class="nb">생각합니다.</span></p>
+      <p>기획을 하든 촬영을 하든 편집을 하든, 일에 몰입해 있는 시간만큼은 시계를 보지 않게 됩니다. 그래서 더 분명하게 이 일이 제 천직이라고 느낄 때가 많습니다. 그 시간이 곧 제 일이라는 것이, 저에게는 늘 감사합니다. 같은 방향을 보는 분과 직접 이야기를 나눌 수 있기를 바랍니다.</p>
+    </div>
+  </div>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div class="foot-cards">
+      <a class="fc" href="DongWookShin_Portfolio.pdf" download="신동욱 포트폴리오.pdf">
+        <svg class="fc-wm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M5 12v-7a2 2 0 0 1 2 -2h7l5 5v4"/><path d="M5 18h1.5a1.5 1.5 0 0 0 0 -3h-1.5v6"/><path d="M17 18h2"/><path d="M20 15h-3v6"/><path d="M11 15v6h1a2 2 0 0 0 2 -2v-2a2 2 0 0 0 -2 -2h-1z"/></svg>
+        <span class="fc-lb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M5 12v-7a2 2 0 0 1 2 -2h7l5 5v4"/><path d="M5 18h1.5a1.5 1.5 0 0 0 0 -3h-1.5v6"/><path d="M17 18h2"/><path d="M20 15h-3v6"/><path d="M11 15v6h1a2 2 0 0 0 2 -2v-2a2 2 0 0 0 -2 -2h-1z"/></svg>포트폴리오</span>
+        <span class="fc-v">포트폴리오 PDF</span>
+        <span class="fc-n">경력 전체를 한 번에 확인하실 수 있습니다.</span>
+        <span class="fc-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4v12"/></svg><span class="fc-ct">다운로드</span></span>
+      </a>
+      <a class="fc" href="https://open.kakao.com/o/sVfuP60i" target="_blank" rel="noopener">
+        <svg class="fc-wm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l1.3 -3.9a9 8 0 1 1 3.4 2.9l-4.7 1"/></svg>
+        <span class="fc-lb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l1.3 -3.9a9 8 0 1 1 3.4 2.9l-4.7 1"/></svg>카카오톡</span>
+        <span class="fc-v">카톡으로 편하게</span>
+        <span class="fc-n">통화가 부담스러우시면 여기로 편하게 말씀해 주세요.</span>
+        <span class="fc-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7l-10 10"/><path d="M8 7h9v9"/></svg><span class="fc-ct">채팅 시작</span></span>
+      </a>
+      <button class="fc" type="button" data-copy="speeding_sdw@daum.net">
+        <svg class="fc-wm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 -6"/></svg>
+        <span class="fc-lb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 -6"/></svg>이메일</span>
+        <span class="fc-v">speeding_sdw@<wbr>daum.net</span>
+        <span class="fc-n">문의, 자료 요청, 일정 조율을 보내 주세요.</span>
+        <span class="fc-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="12" height="12" rx="2"/><path d="M5 17a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2"/></svg><span class="fc-ct">주소 복사</span></span>
+      </button>
+      <button class="fc" type="button" data-copy="010-5497-2468">
+        <svg class="fc-wm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>
+        <span class="fc-lb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>전화</span>
+        <span class="fc-v">010-5497-2468</span>
+        <span class="fc-n">촬영 중에는 못 받을 수 있어요. 남겨 주시면 연락드리겠습니다.</span>
+        <span class="fc-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="12" height="12" rx="2"/><path d="M5 17a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2"/></svg><span class="fc-ct">번호 복사</span></span>
+      </button>
+    </div>
+    <div class="foot-bar">
+      <a class="foot-up" href="#" aria-label="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M18 11l-6 -6"/><path d="M6 11l6 -6"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+</main>
+
+<div class="cl-lb" id="clLb" role="dialog" aria-modal="true" aria-label="사진 크게 보기" aria-hidden="true">
+  <button class="cl-lb-x" type="button" aria-label="닫기">&times;</button>
+  <img src="" alt="">
+  <span class="cl-lb-n"></span>
+</div>
+
+<script>
+(function(){
+  var lb=document.getElementById('clLb'); if(!lb) return;
+  var big=lb.querySelector('img'), num=lb.querySelector('.cl-lb-n'), x=lb.querySelector('.cl-lb-x');
+  var imgs=[].slice.call(document.querySelectorAll('.cl-img img')), cur=0, last=null;
+  function show(i){cur=(i+imgs.length)%imgs.length;big.src=imgs[cur].src;big.alt=imgs[cur].alt;num.textContent=(cur+1)+' / '+imgs.length}
+  function open(i){last=document.activeElement;show(i);lb.classList.add('on');lb.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';x.focus()}
+  function close(){lb.classList.remove('on');lb.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';if(last&&last.focus)last.focus()}
+  imgs.forEach(function(im,i){
+    im.addEventListener('click',function(){open(i)});
+    im.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}});
+  });
+  lb.addEventListener('click',function(e){if(e.target!==big)close()});
+  big.addEventListener('click',function(e){e.stopPropagation();show(cur+1)});
+  x.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('on'))return;
+    if(e.key==='Escape')close();
+    else if(e.key==='ArrowRight')show(cur+1);
+    else if(e.key==='ArrowLeft')show(cur-1);
+  });
+})();
+</script>
+<script>
+(function(){
+  var cs=document.querySelectorAll('.fc[data-copy]');
+  for(var i=0;i<cs.length;i++){(function(c){
+    c.addEventListener('click',function(){
+      var v=c.getAttribute('data-copy'),t=c.querySelector('.fc-ct');
+      if(!v||!t||c.getAttribute('data-busy'))return;
+      function done(){var o=t.textContent;c.setAttribute('data-busy','1');t.textContent='복사됨';setTimeout(function(){t.textContent=o;c.removeAttribute('data-busy')},1400)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done,function(){})}
+      else{try{var a=document.createElement('textarea');a.value=v;document.body.appendChild(a);a.select();document.execCommand('copy');document.body.removeChild(a);done()}catch(e){}}
+    });
+  })(cs[i]);}
+  var ls=document.querySelectorAll('.fc[href="#"]');
+  for(var j=0;j<ls.length;j++){ls[j].addEventListener('click',function(e){e.preventDefault()})}
+  var up=document.querySelector('.foot-up');
+  if(up){up.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})})}
+})();
+</script>
+</body>
+</html>
